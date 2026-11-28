@@ -39,6 +39,7 @@ function TestimonialCard({ item, accent }) {
   return (
     <motion.div
       layout
+      className="testimonial-card-inner"
       initial={{ opacity: 0, y: 30, scale: 0.96 }}
       animate={{ opacity: 1, y: 0, scale: 1 }}
       exit={{ opacity: 0, y: -30, scale: 0.96 }}
@@ -295,39 +296,58 @@ export default function Testimonials() {
   }, []);
 
   const total = allTestimonials.length;
-  const accent = accentColors[current % accentColors.length];
+  const safeCurrent = total > 0 ? current % total : 0;
+  const accent = accentColors[safeCurrent % accentColors.length];
+  const isTransitioningRef = useRef(false);
 
   /* Auto-advance */
   const startAuto = useCallback(() => {
     clearInterval(autoRef.current);
+    if (total <= 1) return;
     autoRef.current = setInterval(() => {
       setDirection(1);
       setCurrent(c => (c + 1) % total);
     }, 7000);
   }, [total]);
 
-  useEffect(() => { if (total > 0) startAuto(); return () => clearInterval(autoRef.current); }, [total, startAuto]);
+  useEffect(() => {
+    if (total > 1) startAuto();
+    return () => clearInterval(autoRef.current);
+  }, [total, startAuto]);
+
+  const navigateWithLock = (dir, updater) => {
+    if (total <= 1 || isTransitioningRef.current) return;
+    isTransitioningRef.current = true;
+    setDirection(dir);
+    setCurrent(updater);
+    startAuto();
+    setTimeout(() => {
+      isTransitioningRef.current = false;
+    }, 260);
+  };
 
   const goTo = (idx) => {
-    setDirection(idx > current ? 1 : -1);
-    setCurrent(idx);
-    startAuto();
+    if (idx === safeCurrent) return;
+    navigateWithLock(idx > safeCurrent ? 1 : -1, () => idx);
   };
-  const prev = () => { setDirection(-1); setCurrent(c => (c - 1 + total) % total); startAuto(); };
-  const next = () => { setDirection(1);  setCurrent(c => (c + 1) % total); startAuto(); };
+  const prev = () => navigateWithLock(-1, c => (c - 1 + total) % total);
+  const next = () => navigateWithLock(1, c => (c + 1) % total);
 
   const handleNewTestimonial = (t) => {
-    setAllTestimonials(prev => [...prev, t]);
-    setTimeout(() => {
-      setDirection(1);
-      setCurrent(allTestimonials.length); // jump to the new card
-    }, 400);
+    setAllTestimonials(prevList => {
+      const updated = [...prevList, t];
+      setTimeout(() => {
+        setDirection(1);
+        setCurrent(updated.length - 1);
+      }, 250);
+      return updated;
+    });
   };
 
   const variants = {
-    enter:  (dir) => ({ opacity: 0, x: dir > 0 ? 80 : -80, scale: 0.95 }),
-    center: { opacity: 1, x: 0, scale: 1, transition: { duration: 0.5, ease: [0.16, 1, 0.3, 1] } },
-    exit:   (dir) => ({ opacity: 0, x: dir > 0 ? -80 : 80, scale: 0.95, transition: { duration: 0.35, ease: 'easeIn' } }),
+    enter:  (dir) => ({ opacity: 0, x: dir > 0 ? 50 : -50, scale: 0.97 }),
+    center: { opacity: 1, x: 0, scale: 1, transition: { duration: 0.3, ease: [0.16, 1, 0.3, 1] } },
+    exit:   (dir) => ({ opacity: 0, x: dir > 0 ? -50 : 50, scale: 0.97, transition: { duration: 0.22, ease: 'easeIn' } }),
   };
 
   return (
@@ -342,6 +362,7 @@ export default function Testimonials() {
       <div className="container">
         {/* Section Header */}
         <motion.div
+          className="testimonials-header"
           initial={{ opacity: 0, y: 30 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
@@ -358,7 +379,7 @@ export default function Testimonials() {
         </motion.div>
 
         {/* ── Two-column layout ── */}
-        <div style={{ display: 'grid', gridTemplateColumns: '1fr 1.4fr', gap: '2.5rem', alignItems: 'start' }}>
+        <div className="testimonials-grid" style={{ display: 'grid', gridTemplateColumns: '1fr 1.4fr', gap: '2.5rem', alignItems: 'start' }}>
 
           {/* LEFT: Feedback form */}
           <motion.div
@@ -367,7 +388,7 @@ export default function Testimonials() {
             viewport={{ once: true }}
             transition={{ duration: 0.7, delay: 0.1 }}
           >
-            <div style={{
+            <div className="testimonials-form-card" style={{
               background: 'rgba(8,10,28,0.7)',
               backdropFilter: 'blur(20px)',
               WebkitBackdropFilter: 'blur(20px)',
@@ -401,21 +422,21 @@ export default function Testimonials() {
             style={{ display: 'flex', flexDirection: 'column', gap: '1.5rem' }}
           >
             {/* Card area */}
-            <div style={{ position: 'relative', minHeight: '320px' }}>
+            <div className="testimonials-carousel-stage" style={{ position: 'relative', width: '100%' }}>
               <AnimatePresence mode="wait" custom={direction}>
                 {allTestimonials.length > 0 && (
                   <motion.div
-                    key={current}
+                    key={safeCurrent}
                     custom={direction}
                     variants={variants}
                     initial="enter"
                     animate="center"
                     exit="exit"
-                    style={{ position: 'absolute', inset: 0 }}
+                    style={{ width: '100%' }}
                   >
                     <TestimonialCard
-                      item={allTestimonials[current]}
-                      accent={accentColors[current % accentColors.length]}
+                      item={allTestimonials[safeCurrent]}
+                      accent={accentColors[safeCurrent % accentColors.length]}
                     />
                   </motion.div>
                 )}
@@ -423,7 +444,17 @@ export default function Testimonials() {
             </div>
 
             {/* Navigation controls */}
-            <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
+            <div
+              className="testimonials-nav-row"
+              style={{
+                display: 'flex',
+                alignItems: 'center',
+                justifyContent: 'space-between',
+                position: 'relative',
+                zIndex: 10,
+                paddingTop: '0.25rem',
+              }}
+            >
               {/* Dot indicators */}
               <div style={{ display: 'flex', gap: '0.45rem', alignItems: 'center' }}>
                 {allTestimonials.map((_, i) => {
@@ -431,18 +462,20 @@ export default function Testimonials() {
                   return (
                     <motion.button
                       key={i}
+                      type="button"
+                      aria-label={`Go to testimonial ${i + 1}`}
                       onClick={() => goTo(i)}
                       whileHover={{ scale: 1.3 }}
                       whileTap={{ scale: 0.9 }}
                       style={{
-                        width: i === current ? '24px' : '8px',
+                        width: i === safeCurrent ? '24px' : '8px',
                         height: '8px',
                         borderRadius: '999px',
                         border: 'none',
                         cursor: 'pointer',
                         padding: 0,
-                        background: i === current ? a : 'rgba(255,255,255,0.15)',
-                        boxShadow: i === current ? `0 0 8px ${a}` : 'none',
+                        background: i === safeCurrent ? a : 'rgba(255,255,255,0.15)',
+                        boxShadow: i === safeCurrent ? `0 0 8px ${a}` : 'none',
                         transition: 'all 0.3s ease',
                       }}
                     />
@@ -451,10 +484,15 @@ export default function Testimonials() {
               </div>
 
               {/* Prev / Next arrow buttons */}
-              <div style={{ display: 'flex', gap: '0.6rem' }}>
-                {[{ label: '←', action: prev }, { label: '→', action: next }].map(({ label, action }) => (
+              <div className="testimonials-arrows-group" style={{ display: 'flex', gap: '0.75rem', alignItems: 'center' }}>
+                {[
+                  { label: '←', ariaLabel: 'Previous testimonial', action: prev },
+                  { label: '→', ariaLabel: 'Next testimonial', action: next },
+                ].map(({ label, ariaLabel, action }) => (
                   <motion.button
                     key={label}
+                    type="button"
+                    aria-label={ariaLabel}
                     onClick={action}
                     whileHover={{ scale: 1.1, backgroundColor: `${accent}25` }}
                     whileTap={{ scale: 0.93 }}
@@ -478,8 +516,8 @@ export default function Testimonials() {
             </div>
 
             {/* Counter */}
-            <p style={{ margin: 0, textAlign: 'right', fontSize: '0.78rem', color: 'rgba(255,255,255,0.3)', fontVariantNumeric: 'tabular-nums' }}>
-              <span style={{ color: accent, fontWeight: '700' }}>{String(current + 1).padStart(2, '0')}</span>
+            <p className="testimonials-counter" style={{ margin: 0, textAlign: 'right', fontSize: '0.78rem', color: 'rgba(255,255,255,0.3)', fontVariantNumeric: 'tabular-nums' }}>
+              <span style={{ color: accent, fontWeight: '700' }}>{String(safeCurrent + 1).padStart(2, '0')}</span>
               <span style={{ margin: '0 0.25rem' }}>/</span>
               {String(total).padStart(2, '0')}
             </p>
@@ -490,8 +528,39 @@ export default function Testimonials() {
       {/* Responsive: stack on mobile */}
       <style>{`
         @media (max-width: 768px) {
+          #testimonials {
+            padding: 20px 0 40px 0 !important;
+          }
+          .testimonials-header {
+            margin-bottom: 1.5rem !important;
+          }
+          .testimonials-grid,
           #testimonials .container > div:last-child {
             grid-template-columns: 1fr !important;
+            gap: 1.5rem !important;
+          }
+          .testimonials-form-card {
+            padding: 1.35rem 1.15rem !important;
+          }
+          .testimonials-carousel-stage {
+            min-height: 0 !important;
+          }
+          .testimonial-card-inner {
+            padding: 1.35rem 1.2rem !important;
+            min-height: auto !important;
+          }
+          .testimonials-nav-row {
+            flex-direction: column;
+            align-items: center !important;
+            justify-content: center !important;
+            gap: 0.9rem;
+            margin-top: 0.25rem;
+          }
+          .testimonials-arrows-group {
+            gap: 1rem !important;
+          }
+          .testimonials-counter {
+            text-align: center !important;
           }
         }
       `}</style>

@@ -122,6 +122,7 @@ function ServiceCard({ service, index }) {
       style={{ height: '100%' }}
     >
       <motion.div
+        className="service-card-inner"
         animate={{ y: hovered ? -8 : 0, boxShadow: hovered ? `0 16px 60px ${service.accent}25` : `0 4px 30px ${service.accent}10` }}
         transition={{ duration: 0.35, ease: 'easeOut' }}
         style={{
@@ -280,6 +281,7 @@ export default function Services() {
 
         {/* ── Section Header ── */}
         <motion.div
+          className="services-header"
           initial={{ opacity: 0, y: 30 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
@@ -332,6 +334,7 @@ export default function Services() {
 
         {/* ── Stats strip ── */}
         <motion.div
+          className="services-stats-strip"
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
@@ -365,7 +368,7 @@ export default function Services() {
         </motion.div>
 
         {isMobile && services.length > 2 && (
-          <div style={{ display: 'flex', justifyContent: 'center', marginTop: '-3rem', marginBottom: '5rem', position: 'relative', zIndex: 10 }}>
+          <div className="services-more-wrap" style={{ display: 'flex', justifyContent: 'center', marginTop: '-3rem', marginBottom: '5rem', position: 'relative', zIndex: 10 }}>
             <Button
               variant="secondary"
               onClick={() => setShowAll(!showAll)}
@@ -387,6 +390,7 @@ export default function Services() {
 
         {/* ── How I Work — Process Steps ── */}
         <motion.div
+          className="services-process-box"
           initial={{ opacity: 0, y: 30 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
@@ -441,7 +445,7 @@ export default function Services() {
                 >
                   {/* Connector line between steps (not on last) */}
                   {i < steps.length - 1 && (
-                    <div style={{ position: 'absolute', top: '2.35rem', right: '-0.75rem', width: '0.75rem', height: '1px', background: `linear-gradient(90deg, ${ac}, ${accentColors[i + 1]})`, zIndex: 2 }} />
+                    <div className="process-connector-line" style={{ position: 'absolute', top: '2.35rem', right: '-0.75rem', width: '0.75rem', height: '1px', background: `linear-gradient(90deg, ${ac}, ${accentColors[i + 1]})`, zIndex: 2 }} />
                   )}
 
                   <div style={{ display: 'flex', alignItems: 'center', gap: '0.65rem', marginBottom: '0.85rem' }}>
@@ -462,6 +466,7 @@ export default function Services() {
 
         {/* ── CTA Banner ── */}
         <motion.div
+          className="services-cta-banner"
           initial={{ opacity: 0, scale: 0.97 }}
           whileInView={{ opacity: 1, scale: 1 }}
           viewport={{ once: true }}
@@ -537,11 +542,55 @@ export default function Services() {
           }
         }
         @media (max-width: 768px) {
+          #services {
+            padding: 20px 0 40px 0 !important;
+          }
+          .services-header {
+            margin-top: 0 !important;
+            margin-bottom: 1.5rem !important;
+          }
+          .services-stats-strip {
+            display: grid !important;
+            grid-template-columns: repeat(2, 1fr) !important;
+            gap: 0.75rem !important;
+            margin-bottom: 1.75rem !important;
+          }
+          .services-stats-strip > div {
+            min-width: 0 !important;
+            padding: 0.95rem 0.75rem !important;
+          }
           .services-grid {
             grid-template-columns: 1fr !important;
+            gap: 1.25rem !important;
+            margin-bottom: 1.5rem !important;
+          }
+          .service-card-inner {
+            padding: 1.25rem !important;
+          }
+          .services-more-wrap {
+            margin-top: 0 !important;
+            margin-bottom: 2rem !important;
+          }
+          .services-process-box {
+            padding: 1.5rem 1.15rem !important;
+            margin-bottom: 1.5rem !important;
           }
           .process-grid {
             grid-template-columns: repeat(2, 1fr) !important;
+            gap: 0.85rem !important;
+          }
+          .process-connector-line {
+            display: none !important;
+          }
+          .services-cta-banner {
+            padding: 1.5rem 1.25rem !important;
+            text-align: center;
+            justify-content: center !important;
+            gap: 1rem !important;
+          }
+          .services-cta-banner a {
+            width: 100%;
+            justify-content: center;
           }
         }
         @media (max-width: 480px) {

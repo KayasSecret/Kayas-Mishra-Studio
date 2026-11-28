@@ -253,7 +253,7 @@ export default function Hero() {
             }}
           >
             {/* Opportunities Badge */}
-            <motion.div variants={itemVariants} style={{ marginBottom: '2.75rem' }}>
+            <motion.div variants={itemVariants} className="hero-badge-wrap" style={{ marginBottom: '2.75rem' }}>
               <span 
                 style={{
                   display: 'inline-flex',
@@ -289,6 +289,7 @@ export default function Hero() {
             {/* Description */}
             <motion.p
               variants={itemVariants}
+              className="hero-desc"
               style={{
                 fontSize: 'clamp(1.05rem, 0.3vw + 1rem, 1.25rem)',
                 color: 'var(--text-secondary)',
@@ -328,6 +329,7 @@ export default function Hero() {
             {/* Social link row */}
             <motion.div 
               variants={itemVariants}
+              className="hero-social-row"
               style={{
                 display: 'flex',
                 alignItems: 'center',
@@ -335,6 +337,7 @@ export default function Hero() {
               }}
             >
               <span 
+                className="hero-follow-label"
                 style={{ 
                   fontSize: '0.75rem', 
                   color: 'rgba(255, 255, 255, 0.35)', 
@@ -370,6 +373,7 @@ export default function Hero() {
             className="hero-visual-column"
           >
             <div 
+              className="hero-portrait-box"
               style={{
                 position: 'relative',
                 width: 'min(75vw, 320px)',
@@ -833,6 +837,92 @@ export default function Hero() {
           }
           .podium-pedestal {
             bottom: -45px !important;
+          }
+        }
+
+        @media (max-width: 768px) {
+          #home {
+            min-height: auto !important;
+            padding: 88px 0 40px 0 !important;
+          }
+          .hero-grid {
+            gap: 2.25rem !important;
+          }
+          .hero-badge-wrap {
+            margin-bottom: 1.15rem !important;
+          }
+          .hero-badge-wrap span {
+            font-size: 0.66rem !important;
+            padding: 0.38rem 0.95rem !important;
+            letter-spacing: 0.08em !important;
+          }
+          .hero-typewriter-h1 {
+            height: auto !important;
+            min-height: 34px;
+            font-size: clamp(1.35rem, 6vw, 1.85rem) !important;
+            margin-bottom: 0.9rem !important;
+            white-space: normal !important;
+          }
+          .hero-desc {
+            font-size: 0.95rem !important;
+            line-height: 1.65 !important;
+            margin-bottom: 1.4rem !important;
+          }
+          .hero-buttons-container {
+            flex-direction: column;
+            align-items: stretch;
+            width: 100%;
+            gap: 0.75rem !important;
+            margin-bottom: 1.4rem !important;
+          }
+          .hero-buttons-container > a,
+          .hero-buttons-container button {
+            width: 100% !important;
+            justify-content: center !important;
+          }
+          .hero-social-row {
+            flex-direction: column;
+            gap: 0.6rem !important;
+          }
+          .hero-follow-label {
+            white-space: nowrap;
+          }
+          .hero-visual-column {
+            gap: 1.75rem !important;
+            margin-top: 0 !important;
+            margin-bottom: 0 !important;
+            padding-bottom: 8px !important;
+          }
+          .hero-portrait-box {
+            width: min(62vw, 235px) !important;
+            height: min(62vw, 235px) !important;
+          }
+          .podium-pedestal {
+            width: 220px !important;
+            height: 80px !important;
+            bottom: -34px !important;
+          }
+          .podium-ring.ring-1 {
+            width: 195px !important;
+            height: 195px !important;
+          }
+          .podium-ring.ring-2 {
+            width: 145px !important;
+            height: 145px !important;
+          }
+          .podium-ring.ring-3 {
+            width: 100px !important;
+            height: 100px !important;
+          }
+          .badges-pills-stack {
+            margin-top: 1.15rem !important;
+            gap: 0.5rem !important;
+            max-width: 300px !important;
+          }
+          .tech-pill {
+            padding: 0.38rem 0.85rem !important;
+            font-size: 0.76rem !important;
+            gap: 0.45rem !important;
           }
         }
 

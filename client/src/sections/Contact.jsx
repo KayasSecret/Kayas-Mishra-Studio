@@ -129,7 +129,7 @@ function InfoChip({ icon, label, href, accent }) {
       onMouseLeave={e => e.currentTarget.style.background = 'rgba(255,255,255,0.03)'}
     >
       <span style={{ color: accent, fontSize: '1rem', flexShrink: 0 }}>{icon}</span>
-      <span style={{ fontSize: '0.88rem', color: 'rgba(255,255,255,0.7)', fontWeight: '500' }}>{label}</span>
+      <span style={{ fontSize: '0.88rem', color: 'rgba(255,255,255,0.7)', fontWeight: '500', minWidth: 0, overflowWrap: 'anywhere' }}>{label}</span>
     </motion.div>
   );
   return href
@@ -224,6 +224,7 @@ export default function Contact() {
         {/* ── Header ── */}
         {/* ── Header ── */}
         <motion.div
+          className="contact-header"
           initial={{ opacity: 0, y: 30 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
@@ -274,7 +275,7 @@ export default function Contact() {
         </motion.div>
 
         {/* ── Two-column layout ── */}
-        <div style={{ display: 'grid', gridTemplateColumns: '1fr 1.5fr', gap: '2.5rem', alignItems: 'start' }}>
+        <div className="contact-grid" style={{ display: 'grid', gridTemplateColumns: '1fr 1.5fr', gap: '2.5rem', alignItems: 'start' }}>
 
           {/* LEFT: Contact info card */}
           <motion.div
@@ -284,7 +285,7 @@ export default function Contact() {
             transition={{ duration: 0.7, delay: 0.1 }}
           >
             <TiltCard>
-              <div style={{
+              <div className="contact-card" style={{
                 background: 'rgba(8,10,28,0.75)',
                 backdropFilter: 'blur(24px)',
                 WebkitBackdropFilter: 'blur(24px)',
@@ -345,7 +346,7 @@ export default function Contact() {
             viewport={{ once: true }}
             transition={{ duration: 0.7, delay: 0.2 }}
           >
-            <div style={{
+            <div className="contact-card" style={{
               background: 'rgba(8,10,28,0.75)',
               backdropFilter: 'blur(24px)',
               WebkitBackdropFilter: 'blur(24px)',
@@ -405,7 +406,7 @@ export default function Contact() {
                     <h3 style={{ margin: '0 0 0.25rem', fontFamily: 'var(--font-display)', fontSize: '1.15rem', fontWeight: '800', color: '#fff' }}>Send a Message</h3>
                     <p style={{ margin: '0 0 0.5rem', fontSize: '0.82rem', color: 'rgba(255,255,255,0.35)' }}>Fill the form and hit send — I'll get back to you soon.</p>
 
-                    <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '1rem' }}>
+                    <div className="contact-name-email-row" style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '1rem' }}>
                       <FloatingField label="Your Name" name="name" value={form.name} onChange={handleChange} error={errors.name} accentColor="#C084FC" />
                       <FloatingField label="Your Email" name="email" type="email" value={form.email} onChange={handleChange} error={errors.email} accentColor="#F5A623" />
                     </div>
@@ -479,8 +480,26 @@ export default function Contact() {
 
       <style>{`
         @media (max-width: 768px) {
+          #contact {
+            padding: 20px 0 85px 0 !important;
+          }
+          .contact-header {
+            margin-top: 0 !important;
+            margin-bottom: 1.5rem !important;
+          }
+          .contact-grid,
           #contact .container > div:last-child {
             grid-template-columns: 1fr !important;
+            gap: 1.5rem !important;
+          }
+          .contact-card {
+            padding: 1.35rem 1.15rem !important;
+          }
+        }
+        @media (max-width: 576px) {
+          .contact-name-email-row {
+            grid-template-columns: 1fr !important;
+            gap: 0.75rem !important;
           }
         }
       `}</style>

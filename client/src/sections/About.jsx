@@ -55,6 +55,7 @@ export default function About() {
           {/* Section Header */}
           <motion.div
             variants={itemVariants}
+            className="about-header"
             style={{
               textAlign: 'center',
               marginBottom: '1.5rem',
@@ -64,6 +65,7 @@ export default function About() {
             }}
           >
             <span
+              className="about-eyebrow"
               style={{
                 fontSize: '0.8rem',
                 color: 'var(--accent-gold)',
@@ -124,12 +126,12 @@ export default function About() {
                 </div>
 
                 {/* Bio text */}
-                <p style={{ color: 'var(--text-secondary)', lineHeight: '1.8', fontSize: '1.02rem', marginBottom: '2.5rem', fontWeight: '400' }}>
+                <p className="about-bio-text" style={{ color: 'var(--text-secondary)', lineHeight: '1.8', fontSize: '1.02rem', marginBottom: '2.5rem', fontWeight: '400' }}>
                   I'm a Full Stack Software Engineer who loves turning ideas into real-world digital products. I enjoy solving complex problems, writing clean code, and creating seamless user experiences.
                 </p>
 
                 {/* Divider Line */}
-                <div style={{ width: '100%', height: '1px', backgroundColor: 'rgba(255, 255, 255, 0.08)', marginBottom: '2rem' }} />
+                <div className="about-divider" style={{ width: '100%', height: '1px', backgroundColor: 'rgba(255, 255, 255, 0.08)', marginBottom: '2rem' }} />
 
                 {/* Stats row */}
                 <div className="stats-container-row">
@@ -169,6 +171,7 @@ export default function About() {
               <GlassCard hoverEffect={true} className="about-card" style={{ display: 'flex', flexDirection: 'column', height: '100%' }}>
                 {/* Header Row */}
                 <div
+                  className="dev-info-header"
                   style={{
                     display: 'flex',
                     justifyContent: 'space-between',
@@ -215,7 +218,7 @@ export default function About() {
                   {/* Email Row */}
                   <div className="dev-info-row">
                     <div className="info-icon-box"><FaEnvelope /></div>
-                    <div style={{ flexGrow: 1 }}>
+                    <div style={{ flexGrow: 1, minWidth: 0 }}>
                       <span className="info-row-label">Email</span>
                       <span className="info-row-value email-value-container">
                         <a href="mailto:kayasmishra29s@gmail.com" className="email-link">
@@ -420,15 +423,71 @@ export default function About() {
           padding: 2.5rem;
         }
         @media (max-width: 768px) {
+          #about {
+            padding: 20px 0 36px 0 !important;
+            overflow-x: hidden;
+          }
+          .about-header {
+            margin-bottom: 1.15rem !important;
+          }
+          .about-eyebrow {
+            padding-top: 0.25rem !important;
+          }
+          .about-grid {
+            grid-template-columns: minmax(0, 1fr) !important;
+            gap: 1.25rem !important;
+            width: 100% !important;
+            max-width: 100% !important;
+            margin: 0 !important;
+            padding: 0 !important;
+          }
+          .about-grid > * {
+            min-width: 0 !important;
+            width: 100% !important;
+            max-width: 100% !important;
+            margin: 0 !important;
+          }
           .about-card {
-            padding: 1.5rem !important;
+            width: 100% !important;
+            max-width: 100% !important;
+            margin: 0 !important;
+            padding: 1.25rem !important;
+            box-sizing: border-box !important;
+          }
+          .about-bio-text {
+            font-size: 0.93rem !important;
+            line-height: 1.65 !important;
+            margin-bottom: 1.25rem !important;
+          }
+          .about-divider {
+            margin-bottom: 1.25rem !important;
+          }
+          .dev-info-header {
+            margin-bottom: 1rem !important;
+          }
+          .dev-info-row {
+            width: 100%;
+            max-width: 100%;
+            box-sizing: border-box;
+            padding: 0.65rem 0.85rem !important;
+            gap: 0.75rem !important;
+          }
+          .dev-info-row > div:last-child {
+            min-width: 0;
+          }
+          .info-row-value {
+            font-size: 0.88rem !important;
+            line-height: 1.35;
           }
         }
 
         @media (max-width: 480px) {
           .email-link {
-            font-size: 0.8rem;
-            word-break: break-all;
+            font-size: clamp(0.72rem, 3.3vw, 0.85rem) !important;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            min-width: 0;
           }
         }
 
@@ -442,7 +501,10 @@ export default function About() {
         @media (max-width: 576px) {
           .stats-container-row {
             grid-template-columns: repeat(2, 1fr) !important;
-            gap: 1.5rem !important;
+            gap: 1rem !important;
+          }
+          .stat-number-value {
+            font-size: 1.45rem !important;
           }
           .stat-column-box {
             padding: 0;

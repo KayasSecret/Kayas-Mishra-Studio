@@ -83,6 +83,7 @@ export default function Chatbot() {
     <>
       {/* Floating Chat Trigger Button */}
       <motion.button
+        className="chatbot-trigger-btn"
         onClick={() => setIsOpen(!isOpen)}
         whileHover={{ scale: 1.1, rotate: 5 }}
         whileTap={{ scale: 0.9 }}
@@ -114,6 +115,7 @@ export default function Chatbot() {
       <AnimatePresence>
         {isOpen && (
           <motion.div
+            className="chatbot-panel"
             initial={{ opacity: 0, y: 100, scale: 0.9 }}
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: 100, scale: 0.9 }}
@@ -330,6 +332,23 @@ export default function Chatbot() {
         @keyframes chat-bounce {
           0%, 80%, 100% { transform: scale(0); }
           40% { transform: scale(1); }
+        }
+        @media (max-width: 768px) {
+          .chatbot-trigger-btn {
+            bottom: 1rem !important;
+            right: 1rem !important;
+            width: 48px !important;
+            height: 48px !important;
+            font-size: 1.1rem !important;
+            opacity: 0.92;
+          }
+          .chatbot-panel {
+            bottom: 4.5rem !important;
+            right: 0.75rem !important;
+            left: 0.75rem !important;
+            width: auto !important;
+            height: min(72vh, 440px) !important;
+          }
         }
       `}</style>
     </>

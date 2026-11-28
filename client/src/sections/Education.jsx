@@ -70,6 +70,7 @@ export default function Education() {
           {/* ── Section Header ── */}
           <motion.div
             variants={cardLeftVariants}
+            className="education-header"
             style={{
               textAlign: 'center',
               marginTop: '30px', // 👈 Navbar se gap
@@ -217,6 +218,7 @@ export default function Education() {
                   >
                     {/* Big ghost background number */}
                     <span
+                      className="education-ordinal"
                       style={{
                         position: 'absolute',
                         top: '-1.5rem',
@@ -235,6 +237,7 @@ export default function Education() {
 
                     {/* Glass card container */}
                     <div
+                      className="education-card-inner"
                       style={{
                         background: 'rgba(8, 10, 28, 0.72)',
                         backdropFilter: 'blur(20px)',
@@ -323,7 +326,7 @@ export default function Education() {
           </motion.div>
 
           {isMobile && education.length > 2 && (
-            <div style={{ display: 'flex', justifyContent: 'center', marginTop: '3.5rem', position: 'relative', zIndex: 10 }}>
+            <div className="education-more-wrap" style={{ display: 'flex', justifyContent: 'center', marginTop: '3.5rem', position: 'relative', zIndex: 10 }}>
               <Button
                 variant="secondary"
                 onClick={() => setShowAll(!showAll)}
@@ -348,26 +351,46 @@ export default function Education() {
 
       <style>{`
         @media (max-width: 768px) {
+          #education {
+            padding: 20px 0 40px 0 !important;
+          }
+          .education-header {
+            margin-top: 0 !important;
+            margin-bottom: 1.75rem !important;
+          }
           .education-timeline-spine {
-            left: 20px !important;
+            left: 12px !important;
             transform: none !important;
           }
           .education-item-row {
             justify-content: flex-start !important;
-            padding-left: 45px !important;
-            margin-bottom: 2.5rem !important;
+            padding-left: 32px !important;
+            margin-bottom: 1.5rem !important;
           }
           .education-card-wrapper {
             width: 100% !important;
           }
+          .education-card-inner {
+            padding: 1.25rem !important;
+          }
+          .education-ordinal {
+            font-size: 3rem !important;
+            top: -0.75rem !important;
+            right: 1rem !important;
+          }
           .education-timeline-dot {
-            left: 20px !important;
+            left: 12px !important;
+            width: 15px !important;
+            height: 15px !important;
             transform: translateX(-50%) !important;
           }
           .education-connector-line {
-            left: 20px !important;
-            width: 25px !important;
+            left: 12px !important;
+            width: 20px !important;
             transform: translateY(-50%) !important;
+          }
+          .education-more-wrap {
+            margin-top: 1.5rem !important;
           }
         }
       `}</style>

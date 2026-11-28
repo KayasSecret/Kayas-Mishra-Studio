@@ -150,14 +150,14 @@ export default function Footer() {
     >
 
       {/* ── Magical Fantasy Book Portal ── */}
-      <div style={{ position: 'absolute', top: '-80px', left: 0, right: 0, display: 'flex', justifyContent: 'center', zIndex: 20, pointerEvents: 'none' }}>
+      <div className="footer-portal-wrap" style={{ position: 'absolute', top: '-80px', left: 0, right: 0, display: 'flex', justifyContent: 'center', zIndex: 20, pointerEvents: 'none' }}>
         <Link
           to="/fantasy-store"
           style={{ pointerEvents: 'auto', textDecoration: 'none', display: 'flex', flexDirection: 'column', alignItems: 'center', gap: '0.5rem' }}
           title="Enter the Fantasy Book Store"
         >
           {/* Outer rotating ring 1 */}
-          <div style={{ position: 'relative', width: '160px', height: '160px' }}>
+          <div className="footer-portal-ring" style={{ position: 'relative', width: '160px', height: '160px' }}>
             <motion.div
               animate={{ rotate: 360 }}
               transition={{ duration: 16, repeat: Infinity, ease: 'linear' }}
@@ -375,9 +375,9 @@ export default function Footer() {
         ))}
       </div>
 
-      <div className="container" style={{ position: 'relative', zIndex: 2, paddingTop: '5rem' }}>
+      <div className="container footer-container" style={{ position: 'relative', zIndex: 2, paddingTop: '5rem' }}>
         {/* FAANG / AI Company Logo Cards Row */}
-        <div style={{ textAlign: 'center', marginBottom: '5.5rem' }}>
+        <div className="footer-ecosystem-wrap" style={{ textAlign: 'center', marginBottom: '5.5rem' }}>
           <motion.p
             initial={{ opacity: 0, y: 15 }}
             whileInView={{ opacity: 1, y: 0 }}
@@ -442,6 +442,7 @@ export default function Footer() {
                   style={{ position: 'relative' }}
                 >
                   <motion.div
+                    className="footer-ecosystem-icon"
                     animate={{
                       scale,
                       opacity,
@@ -509,6 +510,7 @@ export default function Footer() {
 
         {/* Footer main grid columns */}
         <div 
+          className="footer-main-grid"
           style={{
             display: 'grid',
             gridTemplateColumns: 'repeat(auto-fit, minmax(240px, 1fr))',
@@ -666,6 +668,7 @@ export default function Footer() {
 
         {/* Bottom Bar: Copyright & Premium back to top button */}
         <div 
+          className="footer-bottom-bar"
           style={{
             borderTop: '1px solid rgba(255, 255, 255, 0.05)',
             paddingTop: '2.25rem',
@@ -767,6 +770,38 @@ export default function Footer() {
           color: #020205 !important;
           border-color: var(--accent-gold) !important;
           box-shadow: 0 4px 15px rgba(245, 166, 35, 0.35) !important;
+        }
+        @media (max-width: 768px) {
+          footer {
+            padding: 4.5rem 0 5.5rem 0 !important;
+          }
+          .footer-portal-wrap {
+            top: -58px !important;
+          }
+          .footer-portal-ring {
+            width: 118px !important;
+            height: 118px !important;
+          }
+          .footer-container {
+            padding-top: 3.5rem !important;
+          }
+          .footer-ecosystem-wrap {
+            margin-bottom: 2.5rem !important;
+          }
+          .footer-ecosystem-icon {
+            width: 48px !important;
+            height: 48px !important;
+          }
+          .footer-main-grid {
+            gap: 2rem !important;
+            margin-bottom: 2.25rem !important;
+          }
+          .footer-bottom-bar {
+            padding-top: 1.5rem !important;
+            flex-direction: column;
+            text-align: center;
+            gap: 1rem !important;
+          }
         }
       `}</style>
     </footer>

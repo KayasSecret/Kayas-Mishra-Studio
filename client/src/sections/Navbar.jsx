@@ -84,6 +84,7 @@ export default function Navbar() {
   return (
     <>
       <header
+        className="navbar-header"
         style={{
           position: 'fixed',
           top: 0,
@@ -98,6 +99,7 @@ export default function Navbar() {
         }}
       >
         <motion.div
+          className="navbar-pill"
           initial={{ y: -50, opacity: 0 }}
           animate={{ y: 0, opacity: 1 }}
           transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1] }}
@@ -219,6 +221,7 @@ export default function Navbar() {
       <AnimatePresence>
         {isOpen && (
           <motion.div
+            className="navbar-mobile-menu"
             initial={{ opacity: 0, y: -20, scale: 0.95 }}
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: -20, scale: 0.95 }}
@@ -281,6 +284,24 @@ export default function Navbar() {
           }
           .nav-mobile-toggle {
             display: none !important;
+          }
+        }
+        @media (max-width: 768px) {
+          .navbar-header {
+            padding: 0.85rem 1rem !important;
+          }
+          .navbar-pill {
+            height: 52px !important;
+            padding: 0 1.15rem !important;
+          }
+          .navbar-mobile-menu {
+            top: 70px !important;
+            left: 1rem !important;
+            right: 1rem !important;
+            padding: 1.25rem !important;
+            gap: 0.45rem !important;
+            max-height: calc(100vh - 88px);
+            overflow-y: auto;
           }
         }
       `}</style>

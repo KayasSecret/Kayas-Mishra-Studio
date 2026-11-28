@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import { motion } from 'framer-motion';
+import { motion, AnimatePresence } from 'framer-motion';
 import { experience } from '../data/data';
 import useReducedMotionSafe from '../hooks/useReducedMotionSafe';
 import Button from '../components/ui/Button';
@@ -19,6 +19,11 @@ const cardAccents = [
 export default function Experience() {
   const [showAll, setShowAll] = useState(false);
   const [isMobile, setIsMobile] = useState(false);
+  const [expandedCards, setExpandedCards] = useState({});
+
+  const toggleCard = (idx) => {
+    setExpandedCards(prev => ({ ...prev, [idx]: !prev[idx] }));
+  };
 
   useEffect(() => {
     const checkMobile = () => setIsMobile(window.innerWidth <= 768);
@@ -81,6 +86,7 @@ export default function Experience() {
           {/* ── Section Header ── */}
           <motion.div
             variants={leftVariants}
+            className="experience-header"
             style={{
               textAlign: 'center',
               marginTop: '30px', // 👈 Navbar se gap
@@ -232,6 +238,7 @@ export default function Experience() {
                   >
                     {/* Big translucent ordinal number */}
                     <span
+                      className="experience-ordinal"
                       style={{
                         position: 'absolute',
                         top: '-1.2rem',
@@ -250,6 +257,7 @@ export default function Experience() {
                     </span>
 
                     <div
+                      className="experience-card-inner"
                       style={{
                         background: 'rgba(10, 12, 30, 0.7)',
                         backdropFilter: 'blur(20px)',
@@ -367,26 +375,112 @@ export default function Experience() {
                       <div style={{ height: '1px', background: `linear-gradient(90deg, transparent, ${accent.glow}30, transparent)`, marginBottom: '1.25rem' }} />
 
                       {/* Achievements */}
-                      <ul style={{ margin: '0 0 1.5rem', padding: 0, listStyle: 'none', display: 'flex', flexDirection: 'column', gap: '0.65rem' }}>
-                        {exp.achievements.map((ach, i) => (
-                          <li key={i} style={{ display: 'flex', gap: '0.65rem', alignItems: 'flex-start' }}>
-                            <span
-                              style={{
-                                flexShrink: 0,
-                                marginTop: '0.3rem',
-                                width: '6px',
-                                height: '6px',
-                                borderRadius: '50%',
-                                backgroundColor: accent.dot,
-                                boxShadow: `0 0 6px ${accent.dot}`,
-                              }}
-                            />
-                            <span style={{ fontSize: '0.88rem', color: 'rgba(255,255,255,0.72)', lineHeight: '1.6' }}>
-                              {ach}
-                            </span>
-                          </li>
-                        ))}
-                      </ul>
+                      {(() => {
+                        const isExpanded = !!expandedCards[index];
+                        const shouldTruncate = isMobile && exp.achievements.length > 1;
+                        const collapsedCount = Math.max(1, Math.ceil(exp.achievements.length / 2));
+                        const visibleAchievements =
+                          shouldTruncate && !isExpanded
+                            ? exp.achievements.slice(0, collapsedCount)
+                            : exp.achievements;
+
+                        const truncateAtWord = (text, maxChars = 55) => {
+                          if (text.length <= maxChars) return text;
+                          const trimmed = text.slice(0, maxChars);
+                          const lastSpace = trimmed.lastIndexOf(' ');
+                          return (lastSpace > 20 ? trimmed.slice(0, lastSpace) : trimmed) + '...';
+                        };
+
+                        return (
+                          <div style={{ margin: '0 0 1.35rem' }}>
+                            <motion.ul
+                              layout
+                              transition={{ duration: 0.35, ease: [0.16, 1, 0.3, 1] }}
+                              style={{ margin: 0, padding: 0, listStyle: 'none', display: 'flex', flexDirection: 'column', gap: '0.65rem' }}
+                            >
+                              <AnimatePresence initial={false}>
+                                {visibleAchievements.map((ach, i) => {
+                                  const isLastCollapsedItem =
+                                    shouldTruncate && !isExpanded && i === visibleAchievements.length - 1;
+                                  const displayText = isLastCollapsedItem ? truncateAtWord(ach, 55) : ach;
+
+                                  return (
+                                    <motion.li
+                                      key={i}
+                                      initial={{ opacity: 0, height: 0 }}
+                                      animate={{ opacity: 1, height: 'auto' }}
+                                      exit={{ opacity: 0, height: 0 }}
+                                      transition={{ duration: 0.28, ease: [0.16, 1, 0.3, 1] }}
+                                      style={{ display: 'flex', gap: '0.65rem', alignItems: 'flex-start', overflow: 'hidden' }}
+                                    >
+                                      <span
+                                        style={{
+                                          flexShrink: 0,
+                                          marginTop: '0.45rem',
+                                          width: '6px',
+                                          height: '6px',
+                                          borderRadius: '50%',
+                                          backgroundColor: accent.dot,
+                                          boxShadow: `0 0 6px ${accent.dot}`,
+                                        }}
+                                      />
+                                      <span style={{ fontSize: '0.88rem', color: 'rgba(255,255,255,0.72)', lineHeight: '1.6' }}>
+                                        {displayText}
+                                        {isLastCollapsedItem && (
+                                          <>
+                                            {' '}
+                                            <button
+                                              type="button"
+                                              onClick={() => toggleCard(index)}
+                                              style={{
+                                                background: 'none',
+                                                border: 'none',
+                                                padding: '0.15rem 0.35rem',
+                                                margin: 0,
+                                                color: accent.glow,
+                                                fontWeight: '700',
+                                                fontSize: '0.84rem',
+                                                cursor: 'pointer',
+                                                display: 'inline',
+                                                textDecoration: 'underline',
+                                                textUnderlineOffset: '3px',
+                                              }}
+                                            >
+                                              Read More
+                                            </button>
+                                          </>
+                                        )}
+                                      </span>
+                                    </motion.li>
+                                  );
+                                })}
+                              </AnimatePresence>
+                            </motion.ul>
+
+                            {shouldTruncate && isExpanded && (
+                              <div style={{ marginTop: '0.65rem', paddingLeft: '1.1rem' }}>
+                                <button
+                                  type="button"
+                                  onClick={() => toggleCard(index)}
+                                  style={{
+                                    background: `${accent.glow}14`,
+                                    border: `1px solid ${accent.glow}40`,
+                                    borderRadius: '999px',
+                                    padding: '0.3rem 0.85rem',
+                                    color: accent.glow,
+                                    fontWeight: '700',
+                                    fontSize: '0.78rem',
+                                    cursor: 'pointer',
+                                    transition: 'all 0.2s ease',
+                                  }}
+                                >
+                                  Read Less
+                                </button>
+                              </div>
+                            )}
+                          </div>
+                        );
+                      })()}
 
                       {/* Tech Stack badges */}
                       <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.4rem' }}>
@@ -419,7 +513,7 @@ export default function Experience() {
           </motion.div>
 
           {isMobile && experience.length > 2 && (
-            <div style={{ display: 'flex', justifyContent: 'center', marginTop: '3.5rem', position: 'relative', zIndex: 10 }}>
+            <div className="experience-more-wrap" style={{ display: 'flex', justifyContent: 'center', marginTop: '3.5rem', position: 'relative', zIndex: 10 }}>
               <Button
                 variant="secondary"
                 onClick={() => setShowAll(!showAll)}
@@ -444,26 +538,46 @@ export default function Experience() {
 
       <style>{`
         @media (max-width: 768px) {
+          #experience {
+            padding: 20px 0 40px 0 !important;
+          }
+          .experience-header {
+            margin-top: 0 !important;
+            margin-bottom: 1.75rem !important;
+          }
           .experience-timeline-spine {
-            left: 20px !important;
+            left: 12px !important;
             transform: none !important;
           }
           .experience-item-row {
             justify-content: flex-start !important;
-            padding-left: 45px !important;
-            margin-bottom: 2.5rem !important;
+            padding-left: 32px !important;
+            margin-bottom: 1.5rem !important;
           }
           .experience-card-wrapper {
             width: 100% !important;
           }
+          .experience-card-inner {
+            padding: 1.25rem !important;
+          }
+          .experience-ordinal {
+            font-size: 3rem !important;
+            top: -0.75rem !important;
+            right: 1rem !important;
+          }
           .experience-timeline-dot {
-            left: 20px !important;
+            left: 12px !important;
+            width: 16px !important;
+            height: 16px !important;
             transform: translateX(-50%) !important;
           }
           .experience-connector-line {
-            left: 20px !important;
-            width: 25px !important;
+            left: 12px !important;
+            width: 20px !important;
             transform: translateY(-50%) !important;
+          }
+          .experience-more-wrap {
+            margin-top: 1.5rem !important;
           }
         }
       `}</style>

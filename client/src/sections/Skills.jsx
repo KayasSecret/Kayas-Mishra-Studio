@@ -123,6 +123,7 @@ export default function Skills() {
           {/* Section Header */}
           <motion.div
             variants={itemVariants}
+            className="skills-header"
             style={{
               textAlign: 'center',
               marginBottom: '1.5rem',
@@ -165,8 +166,9 @@ export default function Skills() {
           <div className="skills-grid">
             {categories.map((cat, index) => (
               <motion.div key={index} variants={itemVariants}>
-                <GlassCard hoverEffect={true} style={{ height: '100%' }}>
+                <GlassCard hoverEffect={true} className="skill-card" style={{ height: '100%' }}>
                   <h3
+                    className="skill-cat-title"
                     style={{
                       fontFamily: 'var(--font-display)',
                       fontSize: '1.25rem',
@@ -184,7 +186,7 @@ export default function Skills() {
                     </span>
                     {cat.title}
                   </h3>
-                  <div style={{ display: 'flex', flexDirection: 'column', gap: '1.5rem' }}>
+                  <div className="skill-items-list" style={{ display: 'flex', flexDirection: 'column', gap: '1.5rem' }}>
                     {skills[cat.key].map((skill, sIndex) => (
                       <div key={sIndex} style={{ width: '100%' }}>
                         <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '0.5rem' }}>
@@ -223,6 +225,30 @@ export default function Skills() {
           display: grid;
           grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
           gap: 2.5rem;
+        }
+        @media (max-width: 768px) {
+          #skills {
+            padding: 20px 0 36px 0 !important;
+          }
+          .skills-header {
+            padding-top: 0 !important;
+            margin-bottom: 1.25rem !important;
+          }
+          .skills-grid {
+            grid-template-columns: 1fr !important;
+            gap: 1.25rem !important;
+          }
+          .skill-card {
+            padding: 1.25rem !important;
+          }
+          .skill-cat-title {
+            font-size: 1.08rem !important;
+            margin-bottom: 1.15rem !important;
+            padding-bottom: 0.6rem !important;
+          }
+          .skill-items-list {
+            gap: 1rem !important;
+          }
         }
       `}</style>
     </section>

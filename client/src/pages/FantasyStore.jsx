@@ -632,42 +632,49 @@ export default function FantasyStore() {
 
       {/* ── Header / Back Navigation ── */}
       <motion.header
+        className="fs-header"
         initial={{ y: -60, opacity: 0 }}
         animate={{ y: 0, opacity: 1 }}
         transition={{ duration: 0.6, ease: 'easeOut' }}
         style={{
           position: 'sticky', top: 0, zIndex: 100,
-          background: 'rgba(10,4,21,0.85)', backdropFilter: 'blur(20px)',
+          background: 'rgba(10,4,21,0.88)', backdropFilter: 'blur(20px)',
+          WebkitBackdropFilter: 'blur(20px)',
           borderBottom: '1px solid rgba(139,92,246,0.2)',
           padding: '1rem 2rem', display: 'flex', alignItems: 'center', justifyContent: 'space-between',
+          gap: '0.75rem',
         }}
       >
-        <Link to="/" style={{ display: 'flex', alignItems: 'center', gap: '0.6rem', color: '#C4B5FD', textDecoration: 'none', fontWeight: '700', fontSize: '0.9rem', transition: 'color 0.2s' }}
+        <Link
+          to="/"
+          className="fs-back-link"
+          style={{ display: 'inline-flex', alignItems: 'center', gap: '0.5rem', color: '#C4B5FD', textDecoration: 'none', fontWeight: '700', fontSize: '0.9rem', transition: 'color 0.2s', whiteSpace: 'nowrap', flexShrink: 0 }}
           onMouseEnter={e => e.currentTarget.style.color = '#F59E0B'}
           onMouseLeave={e => e.currentTarget.style.color = '#C4B5FD'}
         >
-          <FaArrowLeft /> Back to Portfolio
+          <FaArrowLeft />
+          <span>Back<span className="fs-back-full"> to Portfolio</span></span>
         </Link>
 
-        <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', color: '#F59E0B' }}>
-          <GiSpellBook style={{ fontSize: '1.2rem' }} />
+        <div className="fs-brand" style={{ display: 'flex', alignItems: 'center', gap: '0.45rem', color: '#F59E0B', whiteSpace: 'nowrap', flexShrink: 0 }}>
+          <GiSpellBook style={{ fontSize: '1.15rem' }} />
           <span style={{ fontWeight: '800', fontSize: '0.95rem', letterSpacing: '0.05em' }}>DRONZNIDO</span>
         </div>
 
-        <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
+        <div className="fs-stats" style={{ display: 'flex', alignItems: 'center', gap: '0.65rem', flexShrink: 0 }}>
           {[
             { icon: <FaStar />, label: bookData.rating },
             { icon: '👤', label: `${bookData.reviewCount.toLocaleString()} readers` },
           ].map((s, i) => (
-            <div key={i} style={{ display: 'flex', alignItems: 'center', gap: '0.3rem', color: 'rgba(255,255,255,0.5)', fontSize: '0.8rem' }}>
-              <span style={{ color: '#F59E0B' }}>{s.icon}</span> {s.label}
+            <div key={i} style={{ display: 'flex', alignItems: 'center', gap: '0.3rem', color: 'rgba(255,255,255,0.65)', fontSize: '0.8rem', whiteSpace: 'nowrap' }}>
+              <span style={{ color: '#F59E0B', display: 'inline-flex' }}>{s.icon}</span> {s.label}
             </div>
           ))}
         </div>
       </motion.header>
 
       {/* ── Main Content ── */}
-      <div style={{ position: 'relative', zIndex: 2, maxWidth: '1280px', margin: '0 auto', padding: '3rem 2rem' }}>
+      <div className="fs-main-container" style={{ position: 'relative', zIndex: 2, maxWidth: '1280px', margin: '0 auto', padding: '3rem 2rem' }}>
 
         {/* ── Hero Section ── */}
         <div style={{ display: 'grid', gridTemplateColumns: 'auto 1fr', gap: '4rem', alignItems: 'center', marginBottom: '5rem' }} className="fantasy-hero-grid">
@@ -685,108 +692,182 @@ export default function FantasyStore() {
             initial={{ opacity: 0, x: 60 }}
             animate={{ opacity: 1, x: 0 }}
             transition={{ duration: 0.8, ease: 'easeOut', delay: 0.15 }}
+            className="fs-hero-info"
           >
-            <div style={{ color: '#F59E0B', fontSize: '0.72rem', fontWeight: '800', letterSpacing: '0.25em', textTransform: 'uppercase', marginBottom: '0.75rem', display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
-              <GiMagicGate /> Epic Fantasy · Magic · Adventure · Another World
+            <div className="fs-genre-tag" style={{ color: '#F59E0B', fontSize: '0.72rem', fontWeight: '800', letterSpacing: '0.2em', textTransform: 'uppercase', marginBottom: '0.75rem', display: 'flex', alignItems: 'center', gap: '0.5rem', flexWrap: 'wrap' }}>
+              <GiMagicGate style={{ flexShrink: 0 }} /> <span>Epic Fantasy · Magic · Adventure · Another World</span>
             </div>
 
-            <h1 style={{ fontFamily: 'Georgia, "Times New Roman", serif', fontSize: 'clamp(2rem, 5vw, 3.5rem)', fontWeight: '900', lineHeight: 1.1, margin: '0 0 0.5rem', background: 'linear-gradient(135deg, #E2E8F0 0%, #C4B5FD 50%, #F59E0B 100%)', WebkitBackgroundClip: 'text', WebkitTextFillColor: 'transparent' }}>
-              Dronznido<br />
+            <h1 style={{ fontFamily: 'Georgia, "Times New Roman", serif', fontSize: 'clamp(2rem, 5vw, 3.5rem)', fontWeight: '900', lineHeight: 1.1, margin: '0 0 0.4rem', background: 'linear-gradient(135deg, #E2E8F0 0%, #C4B5FD 50%, #F59E0B 100%)', WebkitBackgroundClip: 'text', WebkitTextFillColor: 'transparent' }}>
+              Dronznido
             </h1>
-            <div style={{ color: 'rgba(255,255,255,0.5)', fontSize: '0.95rem', marginBottom: '1rem', fontStyle: 'italic' }}>
-              The Hidden Kingdom of Wonders
+            <div style={{ color: 'rgba(255,255,255,0.55)', fontSize: '0.95rem', marginBottom: '0.9rem', fontStyle: 'italic' }}>
+              The Hidden Kingdom of Wonders · Part 1
             </div>
 
             {/* Stars */}
-            <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', marginBottom: '1rem' }}>
+            <div className="fs-stars-row" style={{ display: 'flex', alignItems: 'center', gap: '0.45rem', marginBottom: '1.15rem' }}>
               {[1, 2, 3, 4, 5].map(s => (
-                <FaStar key={s} style={{ color: s <= Math.floor(bookData.rating) ? '#F59E0B' : 'rgba(255,255,255,0.2)', fontSize: '1.1rem' }} />
+                <FaStar key={s} style={{ color: s <= Math.floor(bookData.rating) ? '#F59E0B' : 'rgba(255,255,255,0.2)', fontSize: '1.05rem' }} />
               ))}
               <span style={{ color: '#F59E0B', fontWeight: '800', fontSize: '0.9rem' }}>{bookData.rating}</span>
-              <span style={{ color: 'rgba(255,255,255,0.4)', fontSize: '0.85rem' }}>({bookData.reviewCount.toLocaleString()} reviews)</span>
+              <span style={{ color: 'rgba(255,255,255,0.45)', fontSize: '0.85rem' }}>({bookData.reviewCount.toLocaleString()} reviews)</span>
             </div>
 
-            <p style={{ color: 'rgba(255,255,255,0.7)', lineHeight: 1.8, fontSize: '0.95rem', marginBottom: '1.5rem', maxWidth: '540px' }}>
-              {bookData.description}
-            </p>
+            {/* Structured Story Synopsis */}
+            <div className="fs-hero-description" style={{ maxWidth: '580px', marginBottom: '1.5rem' }}>
+              <p style={{ color: '#C4B5FD', fontStyle: 'italic', lineHeight: 1.7, fontSize: '0.95rem', margin: '0 0 0.75rem', paddingLeft: '0.85rem', borderLeft: '2.5px solid #F59E0B' }}>
+                Some worlds are hidden for a reason… and some secrets were never meant to be discovered.
+              </p>
+              <p style={{ color: 'rgba(255,255,255,0.78)', lineHeight: 1.75, fontSize: '0.94rem', margin: '0 0 0.75rem' }}>
+                <strong style={{ color: '#FFFFFF' }}>DRONZNIDO: The Hidden Kingdom of Wonders</strong> invites you into an extraordinary realm where every step uncovers a new mystery and every answer raises even bigger questions. As ancient forces begin to awaken, an unforgettable journey unfolds—one that will challenge everything you believe about destiny, courage, and the impossible.
+              </p>
+              <p style={{ color: 'rgba(255,255,255,0.68)', lineHeight: 1.75, fontSize: '0.92rem', margin: 0 }}>
+                Nothing is as it seems, and the greatest truth is still waiting to be revealed. Open the first page… and you'll never stop wondering what comes next.
+              </p>
+            </div>
 
             {/* Book meta */}
-            <div style={{ display: 'flex', gap: '1.5rem', marginBottom: '2rem', flexWrap: 'wrap' }}>
+            <div className="fs-meta-grid" style={{ display: 'flex', gap: '1.5rem', marginBottom: '1.75rem', flexWrap: 'wrap' }}>
               {[
                 { label: 'Pages', value: bookData.pages },
                 { label: 'Language', value: bookData.language },
                 { label: 'Format', value: 'PDF' },
                 { label: 'Author', value: bookData.author },
               ].map(m => (
-                <div key={m.label}>
-                  <div style={{ color: 'rgba(255,255,255,0.4)', fontSize: '0.72rem', fontWeight: '600', letterSpacing: '0.1em', textTransform: 'uppercase' }}>{m.label}</div>
+                <div key={m.label} className="fs-meta-item">
+                  <div style={{ color: 'rgba(255,255,255,0.45)', fontSize: '0.7rem', fontWeight: '700', letterSpacing: '0.1em', textTransform: 'uppercase' }}>{m.label}</div>
                   <div style={{ color: '#E2E8F0', fontSize: '0.9rem', fontWeight: '700', marginTop: '2px' }}>{m.value}</div>
                 </div>
               ))}
             </div>
 
-            {/* Price + CTA */}
-            <div style={{ display: 'flex', alignItems: 'center', gap: '1rem', marginBottom: '1.5rem', flexWrap: 'wrap' }}>
-              <div>
-                <div style={{ color: '#10B981', fontSize: '2.5rem', fontWeight: '900', lineHeight: 1 }}>₹49</div>
-                <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', marginTop: '4px' }}>
-                  <span style={{ color: 'rgba(255,255,255,0.35)', fontSize: '0.9rem', textDecoration: 'line-through' }}>₹249</span>
-                  <span style={{ background: 'rgba(16,185,129,0.2)', color: '#34D399', padding: '2px 8px', borderRadius: '99px', fontSize: '0.72rem', fontWeight: '800' }}>80% OFF · Limited</span>
+            {/* Premium Purchase Card: Price + Actions */}
+            <div
+              className="fs-purchase-card"
+              style={{
+                background: 'linear-gradient(135deg, rgba(20, 10, 48, 0.85) 0%, rgba(10, 4, 25, 0.92) 100%)',
+                border: '1px solid rgba(245, 166, 35, 0.25)',
+                borderRadius: '18px',
+                padding: '1.25rem 1.35rem',
+                boxShadow: '0 12px 35px rgba(0, 0, 0, 0.45), 0 0 25px rgba(139, 92, 246, 0.12)',
+                maxWidth: '560px',
+              }}
+            >
+              {/* Price Row */}
+              <div className="fs-price-row" style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: '1rem', marginBottom: '1.1rem', flexWrap: 'wrap' }}>
+                <div style={{ display: 'flex', alignItems: 'baseline', gap: '0.65rem' }}>
+                  <span style={{ color: '#10B981', fontSize: '2.35rem', fontWeight: '900', lineHeight: 1, fontFamily: 'var(--font-display)' }}>
+                    ₹{bookData.price}
+                  </span>
+                  <span style={{ color: 'rgba(255,255,255,0.38)', fontSize: '1rem', textDecoration: 'line-through', fontWeight: '600' }}>
+                    ₹249
+                  </span>
+                </div>
+                <span style={{
+                  background: 'rgba(16,185,129,0.16)',
+                  border: '1px solid rgba(52,211,153,0.35)',
+                  color: '#34D399',
+                  padding: '4px 10px',
+                  borderRadius: '999px',
+                  fontSize: '0.72rem',
+                  fontWeight: '800',
+                  letterSpacing: '0.04em',
+                  textTransform: 'uppercase',
+                }}>
+                  80% OFF · Limited Time
+                </span>
+              </div>
+
+              {/* Action buttons */}
+              <div className="fs-actions-row" style={{ display: 'flex', gap: '0.7rem', flexWrap: 'wrap', alignItems: 'center' }}>
+                <motion.button
+                  whileHover={{ y: -2, boxShadow: '0 12px 30px rgba(245,158,11,0.55)' }}
+                  whileTap={{ scale: 0.97 }}
+                  className="fs-buy-btn"
+                  style={{
+                    ...btnGold,
+                    background: 'linear-gradient(135deg, #F59E0B 0%, #D97706 100%)',
+                    justifyContent: 'center',
+                    flex: '1 1 180px',
+                  }}
+                  onClick={() => setPaymentOpen(true)}
+                >
+                  <FaShoppingCart /> Buy Now — ₹{bookData.price}
+                </motion.button>
+
+                <div className="fs-secondary-actions" style={{ display: 'flex', gap: '0.65rem' }}>
+                  <motion.button
+                    whileHover={{ y: -2 }}
+                    whileTap={{ scale: 0.96 }}
+                    style={{
+                      ...btnGlass,
+                      justifyContent: 'center',
+                      color: wishlisted ? '#F59E0B' : '#E2E8F0',
+                      borderColor: wishlisted ? 'rgba(245,166,35,0.45)' : 'rgba(255,255,255,0.16)',
+                      background: wishlisted ? 'rgba(245,166,35,0.1)' : 'rgba(255,255,255,0.05)',
+                    }}
+                    onClick={() => setWishlisted(w => !w)}
+                  >
+                    {wishlisted ? <FaBookmark style={{ color: '#F59E0B' }} /> : <FaRegBookmark />}
+                    {wishlisted ? 'Wishlisted' : 'Wishlist'}
+                  </motion.button>
+                  <motion.button
+                    whileHover={{ y: -2 }}
+                    whileTap={{ scale: 0.96 }}
+                    style={{ ...btnGlass, justifyContent: 'center' }}
+                    onClick={() => navigator.share ? navigator.share({ title: bookData.title, url: window.location.href }) : alert('Share link copied!')}
+                  >
+                    <FaShare /> Share
+                  </motion.button>
                 </div>
               </div>
-            </div>
-
-            {/* Action buttons */}
-            <div style={{ display: 'flex', gap: '0.75rem', flexWrap: 'wrap' }}>
-              <button
-                style={btnGold}
-                onClick={() => setPaymentOpen(true)}
-                onMouseEnter={e => { e.currentTarget.style.transform = 'translateY(-3px)'; e.currentTarget.style.boxShadow = '0 12px 30px rgba(217,119,6,0.6)'; }}
-                onMouseLeave={e => { e.currentTarget.style.transform = ''; e.currentTarget.style.boxShadow = '0 6px 20px rgba(217,119,6,0.4)'; }}
-              >
-                <FaShoppingCart /> Buy Now — ₹49
-              </button>
-              <button
-                style={{ ...btnGlass, color: wishlisted ? '#F59E0B' : '#E2E8F0', borderColor: wishlisted ? 'rgba(245,166,35,0.4)' : 'rgba(255,255,255,0.15)' }}
-                onClick={() => setWishlisted(w => !w)}
-              >
-                {wishlisted ? <FaBookmark style={{ color: '#F59E0B' }} /> : <FaRegBookmark />}
-                {wishlisted ? 'Wishlisted' : 'Wishlist'}
-              </button>
-              <button style={btnGlass}
-                onClick={() => navigator.share ? navigator.share({ title: bookData.title, url: window.location.href }) : alert('Share link copied!')}
-              >
-                <FaShare /> Share
-              </button>
             </div>
           </motion.div>
         </div>
 
         {/* ── Tabs Navigation ── */}
         <motion.div
+          className="fs-tabs-bar"
           initial={{ opacity: 0, y: 30 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           transition={{ duration: 0.6 }}
-          style={{ ...glassPanel, padding: '0.5rem', marginBottom: '2rem', display: 'flex', gap: '0.25rem', flexWrap: 'wrap' }}
+          style={{ ...glassPanel, padding: '0.45rem', marginBottom: '1.75rem', display: 'flex', gap: '0.35rem', flexWrap: 'wrap' }}
         >
-          {tabs.map(t => (
-            <button
-              key={t.key}
-              onClick={() => setActiveTab(t.key)}
-              style={{
-                flex: '1 1 auto', padding: '0.75rem 1.25rem',
-                background: activeTab === t.key ? 'linear-gradient(135deg, rgba(139,92,246,0.4), rgba(99,102,241,0.4))' : 'transparent',
-                border: activeTab === t.key ? '1px solid rgba(139,92,246,0.5)' : '1px solid transparent',
-                borderRadius: '12px', color: activeTab === t.key ? '#C4B5FD' : 'rgba(255,255,255,0.5)',
-                fontWeight: '700', fontSize: '0.85rem', cursor: 'pointer',
-                display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '0.4rem',
-                transition: 'all 0.2s ease', whiteSpace: 'nowrap',
-              }}
-            >
-              {t.icon} {t.label}
-            </button>
-          ))}
+          {tabs.map(t => {
+            const isActive = activeTab === t.key;
+            return (
+              <motion.button
+                key={t.key}
+                type="button"
+                whileTap={{ scale: 0.97 }}
+                onClick={() => setActiveTab(t.key)}
+                className={`fs-tab-btn ${isActive ? 'active' : ''}`}
+                style={{
+                  flex: '1 1 auto',
+                  padding: '0.7rem 1.15rem',
+                  background: isActive ? 'linear-gradient(135deg, rgba(139,92,246,0.42), rgba(245,166,35,0.16))' : 'transparent',
+                  border: isActive ? '1px solid rgba(192,132,252,0.55)' : '1px solid transparent',
+                  borderRadius: '12px',
+                  color: isActive ? '#FFFFFF' : 'rgba(255,255,255,0.58)',
+                  fontWeight: '700',
+                  fontSize: '0.85rem',
+                  cursor: 'pointer',
+                  display: 'flex',
+                  alignItems: 'center',
+                  justifyContent: 'center',
+                  gap: '0.45rem',
+                  transition: 'all 0.22s ease',
+                  whiteSpace: 'nowrap',
+                  boxShadow: isActive ? '0 4px 18px rgba(139,92,246,0.25)' : 'none',
+                }}
+              >
+                <span style={{ color: isActive ? '#F59E0B' : 'inherit', display: 'inline-flex' }}>{t.icon}</span>
+                <span>{t.label}</span>
+              </motion.button>
+            );
+          })}
         </motion.div>
 
         {/* ── Tab Content ── */}
@@ -800,23 +881,37 @@ export default function FantasyStore() {
           >
             {/* ABOUT */}
             {activeTab === 'about' && (
-              <div style={{ ...glassPanel, padding: '2.5rem' }}>
+              <div className="fs-tab-panel" style={{ ...glassPanel, padding: '2.5rem' }}>
                 <h2 style={{ fontSize: '1.6rem', fontWeight: '900', marginBottom: '1.5rem', fontFamily: 'Georgia, serif', color: '#C4B5FD' }}>About the Story</h2>
                 <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '2rem' }} className="about-grid">
-                  <div>
-                    <p style={{ color: 'rgba(255,255,255,0.75)', lineHeight: 1.9, fontSize: '0.95rem' }}>
+                  <div className="fs-story-prose" style={{ display: 'flex', flexDirection: 'column', gap: '1rem' }}>
+                    <p style={{ color: '#FDE68A', lineHeight: 1.75, fontSize: '1rem', fontWeight: '600', fontStyle: 'italic', margin: 0 }}>
                       What if the greatest truth of the universe has been hidden for ages... waiting for someone to uncover it?
-
-                      Far beyond imagination lies a world where magic is reality, courage is tested at every step, and every choice can change destiny forever. As ancient secrets awaken and an unseen darkness begins to move, a journey starts that is far bigger than anyone could have imagined.
-
-                      DRONZNIDO: The Hidden Kingdom of Wonders is an epic fantasy adventure filled with breathtaking worlds, unforgettable characters, powerful mysteries, and moments that will keep you turning pages late into the night. Every chapter reveals new questions, every path hides another surprise, and nothing is ever as simple as it seems.
-
-                      Some stories entertain you.
-                      Some stay with you forever.
-                      DRONZNIDO is the one you'll never want to put down.
-
                     </p>
-                    <p style={{ color: 'rgba(255,255,255,0.75)', lineHeight: 1.9, fontSize: '0.95rem', marginTop: '1rem' }}>
+                    <p style={{ color: 'rgba(255,255,255,0.8)', lineHeight: 1.8, fontSize: '0.95rem', margin: 0 }}>
+                      Far beyond imagination lies a world where magic is reality, courage is tested at every step, and every choice can change destiny forever. As ancient secrets awaken and an unseen darkness begins to move, a journey starts that is far bigger than anyone could have imagined.
+                    </p>
+                    <p style={{ color: 'rgba(255,255,255,0.8)', lineHeight: 1.8, fontSize: '0.95rem', margin: 0 }}>
+                      <strong style={{ color: '#FFFFFF' }}>DRONZNIDO: The Hidden Kingdom of Wonders</strong> is an epic fantasy adventure filled with breathtaking worlds, unforgettable characters, powerful mysteries, and moments that will keep you turning pages late into the night. Every chapter reveals new questions, every path hides another surprise, and nothing is ever as simple as it seems.
+                    </p>
+                    <div
+                      style={{
+                        padding: '0.95rem 1.15rem',
+                        borderRadius: '12px',
+                        background: 'rgba(139,92,246,0.08)',
+                        border: '1px solid rgba(139,92,246,0.25)',
+                        borderLeft: '3px solid #F59E0B',
+                        color: '#E9D5FF',
+                        lineHeight: 1.7,
+                        fontSize: '0.92rem',
+                        fontStyle: 'italic',
+                      }}
+                    >
+                      Some stories entertain you.<br />
+                      Some stay with you forever.<br />
+                      <strong style={{ color: '#F59E0B', fontStyle: 'normal' }}>DRONZNIDO is the one you'll never want to put down.</strong>
+                    </div>
+                    <p style={{ color: 'rgba(255,255,255,0.75)', lineHeight: 1.8, fontSize: '0.94rem', margin: 0 }}>
                       Armed with a grimoire that rewrites reality and a sword that bleeds starlight, he must forge alliances with ancient enemies, unravel the conspiracy behind the original fracture, and confront the true architect of the Eternal Void — before it devours the last star.
                     </p>
                   </div>
@@ -913,28 +1008,28 @@ export default function FantasyStore() {
 
             {/* CHARACTERS — AAA Character Gallery */}
             {activeTab === 'characters' && (
-              <div style={{ ...glassPanel, padding: '1.5rem', position: 'relative' }}>
+              <div className="fs-tab-panel" style={{ ...glassPanel, padding: '1.5rem', position: 'relative' }}>
                 <CharacterGallery />
               </div>
             )}
 
             {/* REVIEWS — dynamic MongoDB system */}
             {activeTab === 'reviews' && (
-              <div style={{ ...glassPanel, padding: '2.5rem' }}>
+              <div className="fs-tab-panel" style={{ ...glassPanel, padding: '2.5rem' }}>
                 <ReviewList />
               </div>
             )}
 
             {/* SCENE GALLERY — Visual Showcase */}
             {activeTab === 'gallery' && (
-              <div style={{ ...glassPanel, padding: '2.5rem', position: 'relative' }}>
+              <div className="fs-tab-panel" style={{ ...glassPanel, padding: '2.5rem', position: 'relative' }}>
                 <SceneGallery />
               </div>
             )}
 
             {/* VIDEOS — Cinematic Showcase */}
             {activeTab === 'videos' && (
-              <div style={{ ...glassPanel, padding: '2.5rem', position: 'relative' }}>
+              <div className="fs-tab-panel" style={{ ...glassPanel, padding: '2.5rem', position: 'relative' }}>
                 <VideoGallery />
               </div>
             )}
@@ -943,6 +1038,7 @@ export default function FantasyStore() {
 
         {/* ── More from this Universe ── */}
         <motion.div
+          className="fs-universe-card"
           initial={{ opacity: 0, y: 30 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
@@ -973,6 +1069,7 @@ export default function FantasyStore() {
 
         {/* ── Final CTA ── */}
         <motion.div
+          className="fs-final-cta"
           initial={{ opacity: 0, y: 30 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
@@ -1056,17 +1153,109 @@ export default function FantasyStore() {
       {/* ── Responsive Styles ── */}
       <style>{`
         @media (max-width: 768px) {
+          .fs-header {
+            padding: 0.75rem 1rem !important;
+            gap: 0.4rem !important;
+          }
+          .fs-back-full {
+            display: none;
+          }
+          .fs-back-link {
+            font-size: 0.82rem !important;
+          }
+          .fs-brand span {
+            font-size: 0.85rem !important;
+          }
+          .fs-stats {
+            gap: 0.45rem !important;
+          }
+          .fs-stats > div {
+            font-size: 0.74rem !important;
+          }
+          .fs-main-container {
+            padding: 1.5rem 1rem !important;
+          }
           .fantasy-hero-grid {
             grid-template-columns: 1fr !important;
             text-align: center;
-            gap: 2rem !important;
+            gap: 1.75rem !important;
+            margin-bottom: 2.25rem !important;
           }
           .fantasy-hero-grid > div:first-child {
             display: flex !important;
             justify-content: center !important;
           }
+          .fs-genre-tag {
+            justify-content: center;
+            letter-spacing: 0.12em !important;
+            font-size: 0.68rem !important;
+          }
+          .fs-stars-row {
+            justify-content: center;
+          }
+          .fs-hero-description {
+            text-align: left;
+            margin: 0 auto 1.25rem !important;
+          }
+          .fs-meta-grid {
+            display: grid !important;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 0.75rem !important;
+            text-align: left;
+            margin-bottom: 1.35rem !important;
+          }
+          .fs-meta-item {
+            padding: 0.65rem 0.8rem;
+            border-radius: 12px;
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(139, 92, 246, 0.16);
+          }
+          .fs-purchase-card {
+            padding: 1.1rem !important;
+            text-align: left;
+          }
+          .fs-actions-row {
+            flex-direction: column;
+            align-items: stretch !important;
+          }
+          .fs-buy-btn {
+            width: 100% !important;
+            flex: none !important;
+          }
+          .fs-secondary-actions {
+            display: grid !important;
+            grid-template-columns: 1fr 1fr;
+            width: 100%;
+          }
+          .fs-secondary-actions button {
+            width: 100%;
+            padding: 0.72rem 0.75rem !important;
+            font-size: 0.84rem !important;
+          }
+          .fs-tabs-bar {
+            padding: 0.35rem !important;
+            gap: 0.35rem !important;
+            margin-bottom: 1.25rem !important;
+          }
+          .fs-tab-btn {
+            flex: 1 1 calc(33.333% - 0.35rem) !important;
+            padding: 0.58rem 0.6rem !important;
+            font-size: 0.78rem !important;
+          }
+          .fs-tab-panel {
+            padding: 1.25rem 1.1rem !important;
+          }
+          .fs-universe-card {
+            padding: 1.25rem 1.1rem !important;
+            margin-top: 1.75rem !important;
+          }
+          .fs-final-cta {
+            padding: 2.25rem 1rem !important;
+            margin-top: 1.5rem !important;
+          }
           .about-grid {
             grid-template-columns: 1fr !important;
+            gap: 1.5rem !important;
           }
         }
         * { box-sizing: border-box; }
