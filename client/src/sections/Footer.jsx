@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom';
 import { motion, AnimatePresence } from 'framer-motion';
 import { FaGithub, FaLinkedin, FaTwitter, FaCode, FaArrowUp, FaEnvelope, FaMapMarkerAlt, FaInstagram, FaYoutube } from 'react-icons/fa';
 import { personalInfo } from '../data/data';
+import { scrollToSection } from '../utils/scrollToSection';
 
 export default function Footer() {
   const [hoveredLogoIndex, setHoveredLogoIndex] = useState(null);
@@ -144,110 +145,10 @@ export default function Footer() {
         backgroundColor: '#020205',
         position: 'relative',
         zIndex: 5,
-        overflow: 'visible',
-        padding: '7rem 0 2rem 0',
+        overflow: 'hidden',
+        padding: '2.25rem 0 1.5rem 0',
       }}
     >
-
-      {/* ── Magical Fantasy Book Portal ── */}
-      <div className="footer-portal-wrap" style={{ position: 'absolute', top: '-80px', left: 0, right: 0, display: 'flex', justifyContent: 'center', zIndex: 20, pointerEvents: 'none' }}>
-        <Link
-          to="/fantasy-store"
-          style={{ pointerEvents: 'auto', textDecoration: 'none', display: 'flex', flexDirection: 'column', alignItems: 'center', gap: '0.5rem' }}
-          title="Enter the Fantasy Book Store"
-        >
-          {/* Outer rotating ring 1 */}
-          <div className="footer-portal-ring" style={{ position: 'relative', width: '160px', height: '160px' }}>
-            <motion.div
-              animate={{ rotate: 360 }}
-              transition={{ duration: 16, repeat: Infinity, ease: 'linear' }}
-              style={{
-                position: 'absolute', inset: 0, borderRadius: '50%',
-                border: '2px solid transparent',
-                borderTopColor: 'rgba(139,92,246,0.7)',
-                borderRightColor: 'rgba(245,166,35,0.4)',
-                borderBottomColor: 'rgba(139,92,246,0.2)',
-                boxShadow: '0 0 20px rgba(139,92,246,0.3)',
-              }}
-            />
-            {/* Outer rotating ring 2 — opposite */}
-            <motion.div
-              animate={{ rotate: -360 }}
-              transition={{ duration: 10, repeat: Infinity, ease: 'linear' }}
-              style={{
-                position: 'absolute', inset: '8px', borderRadius: '50%',
-                border: '1.5px solid transparent',
-                borderTopColor: 'rgba(245,166,35,0.6)',
-                borderLeftColor: 'rgba(245,166,35,0.3)',
-                boxShadow: '0 0 12px rgba(245,166,35,0.2)',
-              }}
-            />
-
-            {/* Glassmorphic circle center */}
-            <motion.div
-              whileHover={{ scale: 1.1 }}
-              transition={{ type: 'spring', stiffness: 200, damping: 15 }}
-              style={{
-                position: 'absolute', inset: '14px', borderRadius: '50%',
-                background: 'radial-gradient(circle at 40% 35%, rgba(30,15,60,0.92), rgba(10,4,21,0.95))',
-                backdropFilter: 'blur(16px)',
-                border: '1px solid rgba(139,92,246,0.35)',
-                boxShadow: '0 0 40px rgba(139,92,246,0.25), 0 0 80px rgba(139,92,246,0.1), inset 0 0 20px rgba(139,92,246,0.1)',
-                display: 'flex', alignItems: 'center', justifyContent: 'center', flexDirection: 'column',
-                cursor: 'pointer',
-              }}
-            >
-              {/* Book icon with float animation */}
-              <motion.div
-                animate={{ y: [0, -6, 0], filter: ['drop-shadow(0 0 8px rgba(245,166,35,0.6))', 'drop-shadow(0 0 16px rgba(245,166,35,0.9))', 'drop-shadow(0 0 8px rgba(245,166,35,0.6))'] }}
-                transition={{ duration: 2.5, repeat: Infinity, ease: 'easeInOut' }}
-                style={{ fontSize: '2rem', color: '#F59E0B', lineHeight: 1 }}
-              >
-                📖
-              </motion.div>
-              <div style={{ color: '#C4B5FD', fontSize: '0.52rem', fontWeight: '800', letterSpacing: '0.08em', textTransform: 'uppercase', marginTop: '4px', textAlign: 'center', lineHeight: 1.2 }}>Fantasy<br />Store</div>
-            </motion.div>
-
-            {/* Orbiting sparkles */}
-            {[0, 60, 120, 180, 240, 300].map((deg, i) => (
-              <motion.div
-                key={deg}
-                animate={{ rotate: 360 }}
-                transition={{ duration: 8 + i * 0.5, repeat: Infinity, ease: 'linear' }}
-                style={{ position: 'absolute', inset: 0, borderRadius: '50%' }}
-              >
-                <div style={{
-                  position: 'absolute',
-                  top: '4px', left: '50%',
-                  width: i % 2 === 0 ? '4px' : '3px',
-                  height: i % 2 === 0 ? '4px' : '3px',
-                  borderRadius: '50%',
-                  background: i % 3 === 0 ? '#F59E0B' : i % 3 === 1 ? '#8B5CF6' : '#22D3EE',
-                  boxShadow: `0 0 6px ${i % 3 === 0 ? '#F59E0B' : i % 3 === 1 ? '#8B5CF6' : '#22D3EE'}`,
-                  transform: `rotate(${deg}deg) translateX(-50%)`,
-                }} />
-              </motion.div>
-            ))}
-          </div>
-
-          {/* Label */}
-          <motion.div
-            initial={{ opacity: 0, y: 5 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: 0.5 }}
-            style={{
-              background: 'rgba(10,4,21,0.85)', backdropFilter: 'blur(12px)',
-              border: '1px solid rgba(139,92,246,0.3)',
-              borderRadius: '99px', padding: '4px 14px',
-              color: '#C4B5FD', fontSize: '0.68rem', fontWeight: '800',
-              letterSpacing: '0.15em', textTransform: 'uppercase',
-              whiteSpace: 'nowrap',
-            }}
-          >
-            ✦ Enter the Shattered Realm ✦
-          </motion.div>
-        </Link>
-      </div>
       {/* Premium Top Border light line */}
       <div 
         style={{
@@ -375,21 +276,120 @@ export default function Footer() {
         ))}
       </div>
 
-      <div className="container footer-container" style={{ position: 'relative', zIndex: 2, paddingTop: '5rem' }}>
+      <div className="container footer-container" style={{ position: 'relative', zIndex: 2, paddingTop: '0.5rem' }}>
+        {/* ── Magical Fantasy Book Portal (Contained inside Footer) ── */}
+        <div className="footer-portal-wrap" style={{ display: 'flex', justifyContent: 'center', marginBottom: '2.25rem' }}>
+          <Link
+            to="/fantasy-store"
+            style={{ textDecoration: 'none', display: 'flex', flexDirection: 'column', alignItems: 'center', gap: '0.5rem' }}
+            title="Enter the Fantasy Book Store"
+          >
+            {/* Outer rotating ring 1 */}
+            <div className="footer-portal-ring" style={{ position: 'relative', width: '116px', height: '116px' }}>
+              <motion.div
+                animate={{ rotate: 360 }}
+                transition={{ duration: 16, repeat: Infinity, ease: 'linear' }}
+                style={{
+                  position: 'absolute', inset: 0, borderRadius: '50%',
+                  border: '2px solid transparent',
+                  borderTopColor: 'rgba(139,92,246,0.7)',
+                  borderRightColor: 'rgba(245,166,35,0.4)',
+                  borderBottomColor: 'rgba(139,92,246,0.2)',
+                  boxShadow: '0 0 18px rgba(139,92,246,0.28)',
+                }}
+              />
+              {/* Outer rotating ring 2 — opposite */}
+              <motion.div
+                animate={{ rotate: -360 }}
+                transition={{ duration: 10, repeat: Infinity, ease: 'linear' }}
+                style={{
+                  position: 'absolute', inset: '7px', borderRadius: '50%',
+                  border: '1.5px solid transparent',
+                  borderTopColor: 'rgba(245,166,35,0.6)',
+                  borderLeftColor: 'rgba(245,166,35,0.3)',
+                  boxShadow: '0 0 10px rgba(245,166,35,0.2)',
+                }}
+              />
+
+              {/* Glassmorphic circle center */}
+              <motion.div
+                whileHover={{ scale: 1.08 }}
+                transition={{ type: 'spring', stiffness: 200, damping: 15 }}
+                style={{
+                  position: 'absolute', inset: '12px', borderRadius: '50%',
+                  background: 'radial-gradient(circle at 40% 35%, rgba(30,15,60,0.92), rgba(10,4,21,0.95))',
+                  backdropFilter: 'blur(16px)',
+                  border: '1px solid rgba(139,92,246,0.35)',
+                  boxShadow: '0 0 30px rgba(139,92,246,0.22), inset 0 0 16px rgba(139,92,246,0.1)',
+                  display: 'flex', alignItems: 'center', justifyContent: 'center', flexDirection: 'column',
+                  cursor: 'pointer',
+                }}
+              >
+                <motion.div
+                  animate={{ y: [0, -4, 0], filter: ['drop-shadow(0 0 8px rgba(245,166,35,0.6))', 'drop-shadow(0 0 14px rgba(245,166,35,0.9))', 'drop-shadow(0 0 8px rgba(245,166,35,0.6))'] }}
+                  transition={{ duration: 2.5, repeat: Infinity, ease: 'easeInOut' }}
+                  style={{ fontSize: '1.55rem', color: '#F59E0B', lineHeight: 1 }}
+                >
+                  📖
+                </motion.div>
+                <div style={{ color: '#C4B5FD', fontSize: '0.48rem', fontWeight: '800', letterSpacing: '0.08em', textTransform: 'uppercase', marginTop: '3px', textAlign: 'center', lineHeight: 1.15 }}>Fantasy<br />Store</div>
+              </motion.div>
+
+              {/* Orbiting sparkles */}
+              {[0, 60, 120, 180, 240, 300].map((deg, i) => (
+                <motion.div
+                  key={deg}
+                  animate={{ rotate: 360 }}
+                  transition={{ duration: 8 + i * 0.5, repeat: Infinity, ease: 'linear' }}
+                  style={{ position: 'absolute', inset: 0, borderRadius: '50%' }}
+                >
+                  <div style={{
+                    position: 'absolute',
+                    top: '3px', left: '50%',
+                    width: i % 2 === 0 ? '4px' : '3px',
+                    height: i % 2 === 0 ? '4px' : '3px',
+                    borderRadius: '50%',
+                    background: i % 3 === 0 ? '#F59E0B' : i % 3 === 1 ? '#8B5CF6' : '#FBBF24',
+                    boxShadow: `0 0 6px ${i % 3 === 0 ? '#F59E0B' : i % 3 === 1 ? '#8B5CF6' : '#FBBF24'}`,
+                    transform: `rotate(${deg}deg) translateX(-50%)`,
+                  }} />
+                </motion.div>
+              ))}
+            </div>
+
+            {/* Label */}
+            <motion.div
+              initial={{ opacity: 0, y: 5 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ delay: 0.5 }}
+              style={{
+                background: 'rgba(10,4,21,0.85)', backdropFilter: 'blur(12px)',
+                border: '1px solid rgba(139,92,246,0.3)',
+                borderRadius: '99px', padding: '4px 14px',
+                color: '#C4B5FD', fontSize: '0.66rem', fontWeight: '800',
+                letterSpacing: '0.14em', textTransform: 'uppercase',
+                whiteSpace: 'nowrap',
+              }}
+            >
+              ✦ Enter the Shattered Realm ✦
+            </motion.div>
+          </Link>
+        </div>
+
         {/* FAANG / AI Company Logo Cards Row */}
-        <div className="footer-ecosystem-wrap" style={{ textAlign: 'center', marginBottom: '5.5rem' }}>
+        <div className="footer-ecosystem-wrap" style={{ textAlign: 'center', marginBottom: '2.25rem' }}>
           <motion.p
             initial={{ opacity: 0, y: 15 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.6 }}
             style={{
-              fontSize: '0.75rem',
+              fontSize: '0.72rem',
               fontWeight: '800',
               color: 'var(--accent-gold)',
-              letterSpacing: '0.22em',
+              letterSpacing: '0.2em',
               textTransform: 'uppercase',
-              marginBottom: '2.5rem',
+              marginBottom: '1.25rem',
               textShadow: '0 0 10px rgba(245, 166, 35, 0.25)'
             }}
           >
@@ -457,8 +457,8 @@ export default function Footer() {
                       damping: 18
                     }}
                     style={{
-                      width: '62px',
-                      height: '62px',
+                      width: '50px',
+                      height: '50px',
                       borderRadius: '50%',
                       border: '1px solid rgba(255, 255, 255, 0.08)',
                       display: 'flex',
@@ -514,8 +514,8 @@ export default function Footer() {
           style={{
             display: 'grid',
             gridTemplateColumns: 'repeat(auto-fit, minmax(240px, 1fr))',
-            gap: '4rem',
-            marginBottom: '4.5rem'
+            gap: '2.5rem',
+            marginBottom: '2.25rem'
           }}
         >
           {/* Brand & Description Column */}
@@ -523,15 +523,15 @@ export default function Footer() {
             <h3 
               style={{
                 fontFamily: 'var(--font-display)',
-                fontSize: '1.85rem',
+                fontSize: '1.75rem',
                 fontWeight: '900',
-                marginBottom: '1rem',
+                marginBottom: '0.75rem',
                 letterSpacing: '-0.02em'
               }}
             >
               Kayas<span style={{ color: 'var(--accent-gold)' }}>.</span>
             </h3>
-            <p style={{ marginBottom: '1.5rem', maxWidth: '320px', fontSize: '0.95rem', lineHeight: '1.7', color: 'rgba(255,255,255,0.6)' }}>
+            <p style={{ marginBottom: '1.15rem', maxWidth: '320px', fontSize: '0.9rem', lineHeight: '1.65', color: 'rgba(255,255,255,0.6)' }}>
               Full Stack Software Engineer bridging robust engineering principles and premium glassmorphic UI design patterns.
             </p>
             {/* Glass Social Icon Cards */}
@@ -579,27 +579,18 @@ export default function Footer() {
 
           {/* Double Column Quick Navigation */}
           <div>
-            <h4 style={{ fontFamily: 'var(--font-display)', color: '#FFFFFF', fontSize: '1rem', fontWeight: '800', letterSpacing: '0.05em', textTransform: 'uppercase', marginBottom: '1.75rem' }}>
+            <h4 style={{ fontFamily: 'var(--font-display)', color: '#FFFFFF', fontSize: '0.95rem', fontWeight: '800', letterSpacing: '0.05em', textTransform: 'uppercase', marginBottom: '1rem' }}>
               Quick Navigation
             </h4>
-            <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '1rem' }}>
-              <div style={{ display: 'flex', flexDirection: 'column', gap: '0.8rem' }}>
+            <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '0.75rem' }}>
+              <div style={{ display: 'flex', flexDirection: 'column', gap: '0.55rem' }}>
                 {navLinks.slice(0, 4).map((link, idx) => (
                   <a 
                     key={idx}
                     href={link.href}
                     onClick={(e) => {
                       e.preventDefault();
-                      const target = document.querySelector(link.href);
-                      if (target) {
-                        const headerOffset = 65;
-                        const elementPosition = target.getBoundingClientRect().top;
-                        const offsetPosition = elementPosition + window.pageYOffset - headerOffset;
-                        window.scrollTo({
-                          top: offsetPosition,
-                          behavior: 'smooth'
-                        });
-                      }
+                      scrollToSection(link.href);
                     }}
                     className="footer-link"
                   >
@@ -607,23 +598,14 @@ export default function Footer() {
                   </a>
                 ))}
               </div>
-              <div style={{ display: 'flex', flexDirection: 'column', gap: '0.8rem' }}>
+              <div style={{ display: 'flex', flexDirection: 'column', gap: '0.55rem' }}>
                 {navLinks.slice(4).map((link, idx) => (
                   <a 
                     key={idx}
                     href={link.href}
                     onClick={(e) => {
                       e.preventDefault();
-                      const target = document.querySelector(link.href);
-                      if (target) {
-                        const headerOffset = 65;
-                        const elementPosition = target.getBoundingClientRect().top;
-                        const offsetPosition = elementPosition + window.pageYOffset - headerOffset;
-                        window.scrollTo({
-                          top: offsetPosition,
-                          behavior: 'smooth'
-                        });
-                      }
+                      scrollToSection(link.href);
                     }}
                     className="footer-link"
                   >
@@ -636,13 +618,13 @@ export default function Footer() {
 
           {/* Contact Details Column */}
           <div>
-            <h4 style={{ fontFamily: 'var(--font-display)', color: '#FFFFFF', fontSize: '1rem', fontWeight: '800', letterSpacing: '0.05em', textTransform: 'uppercase', marginBottom: '1.75rem' }}>
+            <h4 style={{ fontFamily: 'var(--font-display)', color: '#FFFFFF', fontSize: '0.95rem', fontWeight: '800', letterSpacing: '0.05em', textTransform: 'uppercase', marginBottom: '1rem' }}>
               Location & Contact
             </h4>
-            <p style={{ marginBottom: '1.25rem', fontSize: '0.95rem', lineHeight: '1.6', color: 'rgba(255,255,255,0.6)' }}>
+            <p style={{ marginBottom: '0.9rem', fontSize: '0.9rem', lineHeight: '1.6', color: 'rgba(255,255,255,0.6)' }}>
               Looking for collaborators, contract roles, or freelance work? Connect with me.
             </p>
-            <div style={{ display: 'flex', flexDirection: 'column', gap: '0.9rem' }}>
+            <div style={{ display: 'flex', flexDirection: 'column', gap: '0.65rem' }}>
               <div style={{ display: 'flex', alignItems: 'center', gap: '0.75rem', color: 'rgba(255,255,255,0.7)' }}>
                 <FaEnvelope style={{ color: 'var(--accent-purple)', fontSize: '0.95rem' }} />
                 <a 
@@ -670,13 +652,13 @@ export default function Footer() {
         <div 
           className="footer-bottom-bar"
           style={{
-            borderTop: '1px solid rgba(255, 255, 255, 0.05)',
-            paddingTop: '2.25rem',
+            borderTop: '1px solid rgba(255, 255, 255, 0.06)',
+            paddingTop: '1.35rem',
             display: 'flex',
             justifyContent: 'space-between',
             alignItems: 'center',
             flexWrap: 'wrap',
-            gap: '1.5rem'
+            gap: '1rem'
           }}
         >
           <p style={{ fontSize: '0.85rem', color: 'rgba(255,255,255,0.45)', fontWeight: '500' }}>
@@ -773,34 +755,34 @@ export default function Footer() {
         }
         @media (max-width: 768px) {
           footer {
-            padding: 4.5rem 0 5.5rem 0 !important;
+            padding: 1.75rem 0 4.75rem 0 !important;
           }
           .footer-portal-wrap {
-            top: -58px !important;
+            margin-bottom: 1.75rem !important;
           }
           .footer-portal-ring {
-            width: 118px !important;
-            height: 118px !important;
+            width: 96px !important;
+            height: 96px !important;
           }
           .footer-container {
-            padding-top: 3.5rem !important;
+            padding-top: 0.25rem !important;
           }
           .footer-ecosystem-wrap {
-            margin-bottom: 2.5rem !important;
+            margin-bottom: 1.75rem !important;
           }
           .footer-ecosystem-icon {
-            width: 48px !important;
-            height: 48px !important;
+            width: 44px !important;
+            height: 44px !important;
           }
           .footer-main-grid {
-            gap: 2rem !important;
-            margin-bottom: 2.25rem !important;
+            gap: 1.75rem !important;
+            margin-bottom: 1.75rem !important;
           }
           .footer-bottom-bar {
-            padding-top: 1.5rem !important;
+            padding-top: 1.25rem !important;
             flex-direction: column;
             text-align: center;
-            gap: 1rem !important;
+            gap: 0.85rem !important;
           }
         }
       `}</style>

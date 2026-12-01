@@ -10,7 +10,6 @@ import Services from './sections/Services';
 import Experience from './sections/Experience';
 import Education from './sections/Education';
 import Projects from './sections/Projects';
-import Testimonials from './sections/Testimonials';
 import Contact from './sections/Contact';
 import Footer from './sections/Footer';
 import Chatbot from './sections/Chatbot';
@@ -63,7 +62,6 @@ function Portfolio() {
         <Experience />
         <Services />
         <Education />
-        <Testimonials />
         <Contact />
       </main>
       <Footer />

@@ -1,5 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { FaHome, FaUser, FaBriefcase, FaEnvelope } from 'react-icons/fa';
+import { scrollToSection } from '../../utils/scrollToSection';
 
 export default function Sidebar() {
   const [activeSection, setActiveSection] = useState('home');
@@ -47,16 +48,7 @@ export default function Sidebar() {
 
   const handleScrollTo = (e, id) => {
     e.preventDefault();
-    const target = document.querySelector(`#${id}`);
-    if (target) {
-      const headerOffset = id === 'about' ? 65 : 80;
-      const elementPosition = target.getBoundingClientRect().top;
-      const offsetPosition = elementPosition + window.pageYOffset - headerOffset;
-
-      window.scrollTo({
-        top: offsetPosition,
-        behavior: 'smooth'
-      });
+    if (scrollToSection(`#${id}`)) {
       setActiveSection(id);
     }
   };

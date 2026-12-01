@@ -126,26 +126,28 @@ export default function Skills() {
             className="skills-header"
             style={{
               textAlign: 'center',
-              marginBottom: '1.5rem',
-              paddingTop: '20px' // Adjust: 60px–100px according to your navbar height
+              marginBottom: '2rem',
+              paddingTop: '0'
             }}
           >
             <span
               style={{
-                fontSize: '0.8rem',
+                fontSize: 'var(--text-label)',
                 color: 'var(--accent-gold)',
                 fontWeight: '700',
-                letterSpacing: '0.15em',
-                textTransform: 'uppercase'
+                letterSpacing: '0.18em',
+                textTransform: 'uppercase',
+                fontFamily: 'var(--font-display)'
               }}
             >
               <span style={{ color: '#C084FC' }}>✦</span> EXPERTISE <span style={{ color: '#C084FC' }}>✦</span>
             </span>
 
             <h2 style={{
-              marginTop: '0.5rem',
+              marginTop: '0.25rem',
               marginBottom: '0',
-              fontSize: 'clamp(2.2rem, 4vw + 0.5rem, 3.4rem)',
+              fontSize: 'var(--text-section)',
+              lineHeight: '1.1',
               fontFamily: 'var(--font-display)',
               fontWeight: '900',
               letterSpacing: '-0.03em',
@@ -171,11 +173,11 @@ export default function Skills() {
                     className="skill-cat-title"
                     style={{
                       fontFamily: 'var(--font-display)',
-                      fontSize: '1.25rem',
+                      fontSize: 'var(--text-card-title)',
                       color: '#FFFFFF',
-                      marginBottom: '2rem',
+                      marginBottom: '1.25rem',
                       borderBottom: '1px solid rgba(255, 255, 255, 0.05)',
-                      paddingBottom: '0.75rem',
+                      paddingBottom: '0.65rem',
                       display: 'flex',
                       alignItems: 'center',
                       gap: '0.75rem'
@@ -186,7 +188,7 @@ export default function Skills() {
                     </span>
                     {cat.title}
                   </h3>
-                  <div className="skill-items-list" style={{ display: 'flex', flexDirection: 'column', gap: '1.5rem' }}>
+                  <div className="skill-items-list" style={{ display: 'flex', flexDirection: 'column', gap: '1.05rem' }}>
                     {skills[cat.key].map((skill, sIndex) => (
                       <div key={sIndex} style={{ width: '100%' }}>
                         <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '0.5rem' }}>
@@ -224,7 +226,7 @@ export default function Skills() {
         .skills-grid {
           display: grid;
           grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-          gap: 2.5rem;
+          gap: 1.5rem;
         }
         @media (max-width: 768px) {
           #skills {

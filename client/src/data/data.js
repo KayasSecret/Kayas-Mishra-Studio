@@ -8,7 +8,7 @@ export const personalInfo = {
   role: "Full Stack Software Engineer",
   tagline: "Crafting digital experiences that inspire.",
   bio: [
-    "I'm a passionate full stack engineer who believes great software should not only work flawlessly but also look and feel exceptional. I bridge the gap between engineering precision and design aesthetics.",
+    "I'm a passionate full stack engineer who believes great software should not only work flawlessly but also look and feel exceptional.",
     "With a focus on performance, accessibility, and smooth user experiences, I build applications that scale while maintaining pixel-perfect fidelity. When I'm not coding, you can find me analyzing software architectures, reading design blogs, or brewing a fresh cup of coffee."
   ],
   location: "India",
@@ -315,23 +315,6 @@ export const experience = [
     ]
   }
 ];
-
-export const testimonials = [
-  {
-    name: "Arjun Mehta",
-    role: "Product Director",
-    company: "Vivid Labs",
-    text: "Kayas stands out as an exceptional software engineer who understands design as deeply as he understands system architecture. He delivers clean, robust code and has a rare eye for pixel-perfect detail. Every sprint he set a new bar for what our team believed was possible.",
-  },
-  {
-    name: "Rohan Verma",
-    role: "Lead UI/UX Designer",
-    company: "Pixel Craft",
-    text: "In my entire career I have rarely seen a developer who bridges design and engineering so seamlessly. Kayas would take a Figma screen and ship it with sub-pixel precision — and then go beyond with thoughtful micro-interactions we had not even specified. Truly gifted.",
-  },
-];
-
-
 
 export const education = [
   {

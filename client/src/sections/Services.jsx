@@ -29,8 +29,8 @@ const services = [
   },
   {
     icon: '🎨',
-    emoji_bg: 'rgba(34,211,238,0.12)',
-    accent: '#22D3EE',
+    emoji_bg: 'rgba(251,146,60,0.12)',
+    accent: '#FB923C',
     title: 'UI/UX Implementation',
     tagline: 'Designs that feel alive',
     description:
@@ -85,22 +85,23 @@ const steps = [
 function StatBadge({ value, label, accent }) {
   return (
     <motion.div
+      className="services-stat-badge"
       initial={{ opacity: 0, y: 20 }}
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true }}
       transition={{ duration: 0.6 }}
       style={{
         textAlign: 'center',
-        padding: '1.25rem 1.5rem',
+        padding: '0.75rem 1.15rem',
         background: 'rgba(255,255,255,0.03)',
         border: `1px solid ${accent}25`,
-        borderRadius: '1rem',
+        borderRadius: '0.9rem',
         flex: 1,
         minWidth: '120px',
       }}
     >
-      <p style={{ margin: 0, fontSize: '1.8rem', fontWeight: '900', color: accent, fontFamily: 'var(--font-display)', lineHeight: 1 }}>{value}</p>
-      <p style={{ margin: '0.35rem 0 0', fontSize: '0.75rem', color: 'rgba(255,255,255,0.45)', fontWeight: '600', letterSpacing: '0.06em', textTransform: 'uppercase' }}>{label}</p>
+      <p style={{ margin: 0, fontSize: '1.45rem', fontWeight: '900', color: accent, fontFamily: 'var(--font-display)', lineHeight: 1 }}>{value}</p>
+      <p style={{ margin: '0.25rem 0 0', fontSize: '0.7rem', color: 'rgba(255,255,255,0.45)', fontWeight: '600', letterSpacing: '0.06em', textTransform: 'uppercase' }}>{label}</p>
     </motion.div>
   );
 }
@@ -131,8 +132,8 @@ function ServiceCard({ service, index }) {
           backdropFilter: 'blur(20px)',
           WebkitBackdropFilter: 'blur(20px)',
           border: `1px solid ${hovered ? service.accent + '45' : service.accent + '18'}`,
-          borderRadius: '1.25rem',
-          padding: '2rem 1.75rem 1.75rem',
+          borderRadius: '1.15rem',
+          padding: '1.25rem 1.35rem 1.2rem',
           position: 'relative',
           overflow: 'hidden',
           display: 'flex',
@@ -181,11 +182,11 @@ function ServiceCard({ service, index }) {
           animate={{ scale: hovered ? 1.1 : 1, rotate: hovered ? [0, -8, 8, 0] : 0 }}
           transition={{ duration: 0.4 }}
           style={{
-            width: '52px', height: '52px', borderRadius: '1rem',
+            width: '42px', height: '42px', borderRadius: '0.85rem',
             background: service.emoji_bg,
             border: `1px solid ${service.accent}30`,
             display: 'flex', alignItems: 'center', justifyContent: 'center',
-            fontSize: '1.5rem', marginBottom: '1.1rem',
+            fontSize: '1.25rem', marginBottom: '0.75rem',
             boxShadow: hovered ? `0 0 20px ${service.accent}30` : 'none',
             transition: 'box-shadow 0.35s ease',
           }}
@@ -194,17 +195,17 @@ function ServiceCard({ service, index }) {
         </motion.div>
 
         {/* Title + tagline */}
-        <h3 style={{ margin: '0 0 0.25rem', fontFamily: 'var(--font-display)', fontSize: '1.1rem', fontWeight: '800', color: '#fff' }}>{service.title}</h3>
-        <p style={{ margin: '0 0 0.85rem', fontSize: '0.75rem', fontWeight: '700', color: service.accent, letterSpacing: '0.06em', textTransform: 'uppercase' }}>{service.tagline}</p>
+        <h3 style={{ margin: '0 0 0.18rem', fontFamily: 'var(--font-display)', fontSize: '1.05rem', fontWeight: '800', color: '#fff' }}>{service.title}</h3>
+        <p style={{ margin: '0 0 0.6rem', fontSize: '0.7rem', fontWeight: '700', color: service.accent, letterSpacing: '0.06em', textTransform: 'uppercase' }}>{service.tagline}</p>
 
         {/* Divider */}
-        <div style={{ height: '1px', background: `linear-gradient(90deg, ${service.accent}25, transparent)`, marginBottom: '0.85rem' }} />
+        <div style={{ height: '1px', background: `linear-gradient(90deg, ${service.accent}25, transparent)`, marginBottom: '0.6rem' }} />
 
         {/* Description */}
-        <p style={{ margin: '0 0 1.25rem', fontSize: '0.88rem', color: 'rgba(255,255,255,0.65)', lineHeight: '1.7', flex: 1 }}>{service.description}</p>
+        <p style={{ margin: '0 0 0.85rem', fontSize: '0.84rem', color: 'rgba(255,255,255,0.65)', lineHeight: '1.52', flex: 1 }}>{service.description}</p>
 
         {/* Tech tags */}
-        <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.4rem' }}>
+        <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.35rem' }}>
           {service.tags.map((tag, i) => (
             <motion.span
               key={i}
@@ -213,11 +214,11 @@ function ServiceCard({ service, index }) {
               viewport={{ once: true }}
               transition={{ delay: 0.3 + i * 0.05 }}
               style={{
-                fontSize: '0.7rem', fontWeight: '600',
+                fontSize: '0.68rem', fontWeight: '600',
                 color: hovered ? service.accent : 'rgba(255,255,255,0.5)',
                 background: hovered ? `${service.accent}12` : 'rgba(255,255,255,0.04)',
                 border: `1px solid ${hovered ? service.accent + '35' : 'rgba(255,255,255,0.08)'}`,
-                borderRadius: '6px', padding: '0.2rem 0.55rem',
+                borderRadius: '6px', padding: '0.18rem 0.5rem',
                 transition: 'all 0.3s ease',
               }}
             >
@@ -255,7 +256,7 @@ export default function Services() {
     id: i, x: Math.random() * 100, y: Math.random() * 100,
     size: Math.random() * 3 + 1, dur: Math.random() * 7 + 4,
     delay: Math.random() * 5,
-    color: ['#C084FC', '#F5A623', '#22D3EE', '#34D399', '#F472B6'][i % 5],
+    color: ['#C084FC', '#F5A623', '#FB923C', '#34D399', '#F472B6'][i % 5],
   }));
 
   return (
@@ -288,16 +289,16 @@ export default function Services() {
           transition={{ duration: 0.7 }}
           style={{
             textAlign: 'center',
-            marginTop: '30px',      // 👈 Navbar se gap
-            marginBottom: '3.5rem'
+            marginTop: '0',
+            marginBottom: '1.35rem'
           }}
         >
           <span
             style={{
-              fontSize: '0.78rem',
+              fontSize: 'var(--text-label)',
               color: 'var(--accent-gold)',
-              fontWeight: '800',
-              letterSpacing: '0.2em',
+              fontWeight: '700',
+              letterSpacing: '0.18em',
               textTransform: 'uppercase',
               display: 'inline-flex',
               alignItems: 'center',
@@ -312,8 +313,10 @@ export default function Services() {
 
           <h2
             style={{
-              marginTop: '0.5rem',
-              marginBottom: '0.65rem',
+              marginTop: '0.25rem',
+              marginBottom: '0',
+              fontSize: 'var(--text-section)',
+              lineHeight: '1.1',
               fontFamily: 'var(--font-display)',
               fontWeight: '900',
               letterSpacing: '-0.03em'
@@ -339,11 +342,11 @@ export default function Services() {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           transition={{ duration: 0.6 }}
-          style={{ display: 'flex', gap: '1rem', flexWrap: 'wrap', justifyContent: 'center', marginBottom: '3.5rem' }}
+          style={{ display: 'flex', gap: '0.85rem', flexWrap: 'wrap', justifyContent: 'center', marginBottom: '1.4rem' }}
         >
           <StatBadge value="5+" label="Projects Shipped" accent="#C084FC" />
           <StatBadge value="4+" label="Happy Clients" accent="#F5A623" />
-          <StatBadge value="10+" label="Months Experience" accent="#22D3EE" />
+          <StatBadge value="10+" label="Months Experience" accent="#FB923C" />
           <StatBadge value="100%" label="Client Satisfaction" accent="#34D399" />
         </motion.div>
 
@@ -357,8 +360,8 @@ export default function Services() {
           style={{
             display: 'grid',
             gridTemplateColumns: 'repeat(3, 1fr)',
-            gap: '1.5rem',
-            marginBottom: '5rem',
+            gap: '1.25rem',
+            marginBottom: '3.5rem',
           }}
           className="services-grid"
         >
@@ -408,11 +411,11 @@ export default function Services() {
           }}
         >
           {/* Top accent */}
-          <div style={{ position: 'absolute', top: 0, left: 0, right: 0, height: '2px', background: 'linear-gradient(90deg, transparent, #C084FC, #F5A623, #22D3EE, transparent)' }} />
+          <div style={{ position: 'absolute', top: 0, left: 0, right: 0, height: '2px', background: 'linear-gradient(90deg, transparent, #C084FC, #F5A623, #FB923C, transparent)' }} />
 
           <div style={{ textAlign: 'center', marginBottom: '2.5rem' }}>
             <h3 style={{ margin: 0, fontFamily: 'var(--font-display)', fontSize: 'clamp(1.4rem, 2.5vw, 1.9rem)', fontWeight: '900', color: '#fff' }}>
-              How I <span style={{ background: 'linear-gradient(135deg,#22D3EE,#C084FC)', WebkitBackgroundClip: 'text', WebkitTextFillColor: 'transparent' }}>Work</span>
+              How I <span style={{ background: 'linear-gradient(135deg,#F5A623,#C084FC)', WebkitBackgroundClip: 'text', WebkitTextFillColor: 'transparent' }}>Work</span>
             </h3>
             <p style={{ margin: '0.5rem 0 0', color: 'rgba(255,255,255,0.38)', fontSize: '0.88rem' }}>
               A clear, repeatable process that delivers on time — every time.
@@ -421,7 +424,7 @@ export default function Services() {
 
           <div style={{ display: 'grid', gridTemplateColumns: 'repeat(4, 1fr)', gap: '1.5rem' }} className="process-grid">
             {steps.map((step, i) => {
-              const accentColors = ['#C084FC', '#F5A623', '#22D3EE', '#34D399'];
+              const accentColors = ['#C084FC', '#F5A623', '#FB923C', '#34D399'];
               const ac = accentColors[i];
               return (
                 <motion.div
@@ -507,8 +510,12 @@ export default function Services() {
               e.preventDefault();
               const el = document.querySelector('#contact');
               if (el) {
-                const offset = el.getBoundingClientRect().top + window.pageYOffset - 65;
-                window.scrollTo({ top: offset, behavior: 'smooth' });
+                const top = Math.max(0, Math.round(el.getBoundingClientRect().top + window.scrollY));
+                if (window.lenis) {
+                  window.lenis.scrollTo(top);
+                } else {
+                  window.scrollTo({ top, behavior: 'smooth' });
+                }
               }
             }}
             whileHover={{ scale: 1.05, boxShadow: '0 8px 30px rgba(192,132,252,0.4)' }}

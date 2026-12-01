@@ -2,6 +2,7 @@ import React, { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { FaBars, FaTimes } from 'react-icons/fa';
 import Button from '../components/ui/Button';
+import { scrollToSection } from '../utils/scrollToSection';
 
 export default function Navbar() {
   const [scrolled, setScrolled] = useState(false);
@@ -64,18 +65,8 @@ export default function Navbar() {
   const handleLinkClick = (e, targetId) => {
     e.preventDefault();
     setIsOpen(false);
-    
-    const target = document.querySelector(targetId);
-    if (target) {
-      const headerOffset = 65;
-      const elementPosition = target.getBoundingClientRect().top;
-      const offsetPosition = elementPosition + window.pageYOffset - headerOffset;
 
-      window.scrollTo({
-        top: offsetPosition,
-        behavior: 'smooth'
-      });
-      
+    if (scrollToSection(targetId)) {
       // Manually set active section to prevent lag-based jumps
       setActiveSection(targetId.substring(1));
     }

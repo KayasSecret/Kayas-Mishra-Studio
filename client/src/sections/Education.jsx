@@ -6,7 +6,7 @@ import Button from '../components/ui/Button';
 
 const educationAccents = [
   { main: '#C084FC', glow: 'rgba(192,132,252,0.15)', text: '#C084FC', type: 'College' },
-  { main: '#22D3EE', glow: 'rgba(34,211,238,0.15)', text: '#22D3EE', type: 'College' },
+  { main: '#FB923C', glow: 'rgba(251,146,60,0.15)', text: '#FB923C', type: 'College' },
   { main: '#F5A623', glow: 'rgba(245,166,35,0.15)', text: '#F5A623', type: 'School' },
   { main: '#FBBF24', glow: 'rgba(251,191,36,0.15)', text: '#FBBF24', type: 'School' },
 ];
@@ -73,16 +73,16 @@ export default function Education() {
             className="education-header"
             style={{
               textAlign: 'center',
-              marginTop: '30px', // 👈 Navbar se gap
-              marginBottom: '4rem',
+              marginTop: '0',
+              marginBottom: '2rem',
             }}
           >
             <span
               style={{
-                fontSize: '0.78rem',
+                fontSize: 'var(--text-label)',
                 color: 'var(--accent-gold)',
-                fontWeight: '800',
-                letterSpacing: '0.2em',
+                fontWeight: '700',
+                letterSpacing: '0.18em',
                 textTransform: 'uppercase',
                 display: 'inline-flex',
                 alignItems: 'center',
@@ -97,8 +97,10 @@ export default function Education() {
 
             <h2
               style={{
-                marginTop: '0.5rem',
-                marginBottom: '0.5rem',
+                marginTop: '0.25rem',
+                marginBottom: '0',
+                fontSize: 'var(--text-section)',
+                lineHeight: '1.1',
                 fontFamily: 'var(--font-display)',
                 fontWeight: '900',
                 letterSpacing: '-0.03em',
@@ -137,7 +139,7 @@ export default function Education() {
                 top: 0,
                 bottom: 0,
                 width: '2px',
-                background: 'linear-gradient(180deg, transparent 0%, #FBBF24 25%, #F5A623 50%, #C084FC 75%, #22D3EE 100%)',
+                background: 'linear-gradient(180deg, transparent 0%, #FBBF24 25%, #F5A623 50%, #C084FC 75%, #FB923C 100%)',
                 transform: 'translateX(-50%)',
                 zIndex: 1,
               }}
@@ -157,7 +159,7 @@ export default function Education() {
                     alignItems: 'center',
                     justifyContent: isLeft ? 'flex-start' : 'flex-end',
                     position: 'relative',
-                    marginBottom: index < displayedEducation.length - 1 ? '4rem' : 0,
+                    marginBottom: index < displayedEducation.length - 1 ? '2rem' : 0,
                     zIndex: 2,
                   }}
                 >

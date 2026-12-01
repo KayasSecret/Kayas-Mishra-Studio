@@ -1,11 +1,15 @@
 import { useLayoutEffect } from "react";
 import { useLocation } from "react-router-dom";
+import { scrollToSection } from "../utils/scrollToSection";
 
 const ScrollToTop = () => {
-  const { pathname } = useLocation();
+  const { pathname, hash } = useLocation();
 
   useLayoutEffect(() => {
     requestAnimationFrame(() => {
+      if (hash && pathname === "/" && scrollToSection(hash, { immediate: true, updateHash: false })) {
+        return;
+      }
       if (window.lenis) {
         window.lenis.scrollTo(0, {
           immediate: true,
@@ -19,7 +23,7 @@ const ScrollToTop = () => {
         });
       }
     });
-  }, [pathname]);
+  }, [pathname, hash]);
 
   return null;
 };

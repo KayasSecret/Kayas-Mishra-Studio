@@ -118,7 +118,7 @@ function InfoChip({ icon, label, href, accent }) {
       whileHover={{ x: 4 }}
       style={{
         display: 'flex', alignItems: 'center', gap: '0.85rem',
-        padding: '0.9rem 1.1rem',
+        padding: '0.62rem 0.95rem',
         background: 'rgba(255,255,255,0.03)',
         border: `1px solid rgba(255,255,255,0.08)`,
         borderRadius: '0.75rem',
@@ -194,7 +194,7 @@ export default function Contact() {
   return (
     <section
       id="contact"
-      style={{ padding: '15px 0 80px 0', backgroundColor: '#020205', position: 'relative', zIndex: 5, overflow: 'hidden' }}
+      style={{ padding: '24px 0 36px 0', backgroundColor: '#020205', position: 'relative', zIndex: 5, overflow: 'hidden', minHeight: 'calc(100vh - 65px)', display: 'flex', alignItems: 'center' }}
     >
       {/* ── Background particles ── */}
       {particles.map(p => (
@@ -231,16 +231,16 @@ export default function Contact() {
           transition={{ duration: 0.7 }}
           style={{
             textAlign: 'center',
-            marginTop: '30px', // 👈 Navbar se gap
-            marginBottom: '3.5rem',
+            marginTop: '0',
+            marginBottom: '1.35rem',
           }}
         >
           <span
             style={{
-              fontSize: '0.78rem',
+              fontSize: 'var(--text-label)',
               color: 'var(--accent-gold)',
-              fontWeight: '800',
-              letterSpacing: '0.2em',
+              fontWeight: '700',
+              letterSpacing: '0.18em',
               textTransform: 'uppercase',
               display: 'inline-flex',
               alignItems: 'center',
@@ -254,8 +254,10 @@ export default function Contact() {
 
           <h2
             style={{
-              marginTop: '0.5rem',
-              marginBottom: '0.5rem',
+              marginTop: '0.25rem',
+              marginBottom: '0',
+              fontSize: 'var(--text-section)',
+              lineHeight: '1.1',
               fontFamily: 'var(--font-display)',
               fontWeight: '900',
               letterSpacing: '-0.03em',
@@ -275,7 +277,7 @@ export default function Contact() {
         </motion.div>
 
         {/* ── Two-column layout ── */}
-        <div className="contact-grid" style={{ display: 'grid', gridTemplateColumns: '1fr 1.5fr', gap: '2.5rem', alignItems: 'start' }}>
+        <div className="contact-grid" style={{ display: 'grid', gridTemplateColumns: '1fr 1.5fr', gap: '1.75rem', alignItems: 'stretch' }}>
 
           {/* LEFT: Contact info card */}
           <motion.div
@@ -284,14 +286,17 @@ export default function Contact() {
             viewport={{ once: true }}
             transition={{ duration: 0.7, delay: 0.1 }}
           >
-            <TiltCard>
+            <TiltCard style={{ height: '100%' }}>
               <div className="contact-card" style={{
                 background: 'rgba(8,10,28,0.75)',
                 backdropFilter: 'blur(24px)',
                 WebkitBackdropFilter: 'blur(24px)',
                 border: '1px solid rgba(192,132,252,0.2)',
                 borderRadius: '1.5rem',
-                padding: '2.5rem 2rem',
+                padding: '1.5rem 1.5rem',
+                height: '100%',
+                display: 'flex',
+                flexDirection: 'column',
                 position: 'relative',
                 overflow: 'hidden',
                 boxShadow: '0 4px 50px rgba(192,132,252,0.12), inset 0 1px 0 rgba(255,255,255,0.06)',
@@ -301,11 +306,11 @@ export default function Contact() {
                 <div style={{ position: 'absolute', top: '-60px', right: '-60px', width: '200px', height: '200px', borderRadius: '50%', background: 'radial-gradient(circle, rgba(192,132,252,0.1) 0%, transparent 70%)', pointerEvents: 'none' }} />
 
                 {/* Avatar area */}
-                <div style={{ display: 'flex', alignItems: 'center', gap: '1rem', marginBottom: '1.75rem' }}>
+                <div style={{ display: 'flex', alignItems: 'center', gap: '0.85rem', marginBottom: '0.95rem' }}>
                   <motion.div
                     animate={{ boxShadow: ['0 0 0 0 rgba(192,132,252,0.5)', '0 0 0 12px rgba(192,132,252,0)', '0 0 0 0 rgba(192,132,252,0)'] }}
                     transition={{ duration: 2.5, repeat: Infinity }}
-                    style={{ width: '56px', height: '56px', borderRadius: '50%', background: 'linear-gradient(135deg,#C084FC,#F5A623)', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: '1.4rem', flexShrink: 0 }}
+                    style={{ width: '46px', height: '46px', borderRadius: '50%', background: 'linear-gradient(135deg,#C084FC,#F5A623)', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: '1.2rem', flexShrink: 0 }}
                   >
                     👨‍💻
                   </motion.div>
@@ -316,13 +321,13 @@ export default function Contact() {
                 </div>
 
                 {/* Availability badge */}
-                <div style={{ display: 'inline-flex', alignItems: 'center', gap: '0.5rem', background: 'rgba(52,211,153,0.1)', border: '1px solid rgba(52,211,153,0.3)', borderRadius: '999px', padding: '0.4rem 0.9rem', marginBottom: '1.75rem' }}>
+                <div style={{ display: 'inline-flex', alignItems: 'center', gap: '0.5rem', background: 'rgba(52,211,153,0.1)', border: '1px solid rgba(52,211,153,0.3)', borderRadius: '999px', padding: '0.35rem 0.85rem', marginBottom: '0.95rem', width: 'fit-content' }}>
                   <motion.div animate={{ opacity: [1, 0.3, 1] }} transition={{ duration: 1.4, repeat: Infinity }} style={{ width: '7px', height: '7px', borderRadius: '50%', background: '#34D399', flexShrink: 0 }} />
-                  <span style={{ fontSize: '0.75rem', fontWeight: '700', color: '#34D399', letterSpacing: '0.05em' }}>Available for work</span>
+                  <span style={{ fontSize: '0.74rem', fontWeight: '700', color: '#34D399', letterSpacing: '0.05em' }}>Available for work</span>
                 </div>
 
                 {/* Info chips */}
-                <div style={{ display: 'flex', flexDirection: 'column', gap: '0.6rem', marginBottom: '1.75rem' }}>
+                <div style={{ display: 'flex', flexDirection: 'column', gap: '0.5rem', marginBottom: '1rem' }}>
                   <InfoChip icon={<FaEnvelope />} label="kayasmishra29s@gmail.com" href="mailto:kayasmishra29s@gmail.com" accent="#F5A623" />
                   <InfoChip icon={<FaMapMarkerAlt />} label="India · Remote Friendly" accent="#22D3EE" />
                   <InfoChip icon={<FaGithub />} label="github.com/KayasSecret" href="https://github.com/KayasSecret" accent="#C084FC" />
@@ -330,10 +335,10 @@ export default function Contact() {
                 </div>
 
                 {/* Divider */}
-                <div style={{ height: '1px', background: 'linear-gradient(90deg, transparent, rgba(192,132,252,0.3), transparent)', marginBottom: '1.25rem' }} />
+                <div style={{ height: '1px', background: 'linear-gradient(90deg, transparent, rgba(192,132,252,0.3), transparent)', marginTop: 'auto', marginBottom: '0.75rem' }} />
 
-                <p style={{ margin: 0, fontSize: '0.82rem', color: 'rgba(255,255,255,0.35)', lineHeight: 1.65, textAlign: 'center' }}>
-                  I typically reply within <strong style={{ color: 'rgba(255,255,255,0.6)' }}>24 hours</strong>. Let's build something great together.
+                <p style={{ margin: 0, fontSize: '0.8rem', color: 'rgba(255,255,255,0.4)', lineHeight: 1.5, textAlign: 'center' }}>
+                  I typically reply within <strong style={{ color: 'rgba(255,255,255,0.68)' }}>24 hours</strong>. Let&apos;s build something great together.
                 </p>
               </div>
             </TiltCard>
@@ -352,7 +357,8 @@ export default function Contact() {
               WebkitBackdropFilter: 'blur(24px)',
               border: '1px solid rgba(245,166,35,0.2)',
               borderRadius: '1.5rem',
-              padding: '2.5rem 2.25rem',
+              padding: '1.5rem 1.65rem',
+              height: '100%',
               position: 'relative',
               overflow: 'hidden',
               boxShadow: '0 4px 50px rgba(245,166,35,0.08), inset 0 1px 0 rgba(255,255,255,0.06)',
@@ -401,17 +407,17 @@ export default function Contact() {
                     exit={{ opacity: 0 }}
                     onSubmit={handleSubmit}
                     noValidate
-                    style={{ display: 'flex', flexDirection: 'column', gap: '1.1rem' }}
+                    style={{ display: 'flex', flexDirection: 'column', gap: '0.8rem' }}
                   >
-                    <h3 style={{ margin: '0 0 0.25rem', fontFamily: 'var(--font-display)', fontSize: '1.15rem', fontWeight: '800', color: '#fff' }}>Send a Message</h3>
-                    <p style={{ margin: '0 0 0.5rem', fontSize: '0.82rem', color: 'rgba(255,255,255,0.35)' }}>Fill the form and hit send — I'll get back to you soon.</p>
+                    <h3 style={{ margin: '0 0 0.1rem', fontFamily: 'var(--font-display)', fontSize: '1.15rem', fontWeight: '800', color: '#fff' }}>Send a Message</h3>
+                    <p style={{ margin: '0 0 0.2rem', fontSize: '0.82rem', color: 'rgba(255,255,255,0.45)' }}>Fill the form and hit send — I&apos;ll get back to you soon.</p>
 
-                    <div className="contact-name-email-row" style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '1rem' }}>
+                    <div className="contact-name-email-row" style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '0.85rem' }}>
                       <FloatingField label="Your Name" name="name" value={form.name} onChange={handleChange} error={errors.name} accentColor="#C084FC" />
                       <FloatingField label="Your Email" name="email" type="email" value={form.email} onChange={handleChange} error={errors.email} accentColor="#F5A623" />
                     </div>
 
-                    <FloatingField label="Your Message" name="message" value={form.message} onChange={handleChange} error={errors.message} multiline rows={6} accentColor="#22D3EE" />
+                    <FloatingField label="Your Message" name="message" value={form.message} onChange={handleChange} error={errors.message} multiline rows={4} accentColor="#22D3EE" />
 
                     <AnimatePresence>
                       {apiError && (
@@ -432,7 +438,7 @@ export default function Contact() {
                       style={{
                         position: 'relative',
                         width: '100%',
-                        padding: '1rem',
+                        padding: '0.85rem',
                         borderRadius: '0.85rem',
                         border: 'none',
                         background: status === 'loading' ? 'rgba(255,255,255,0.08)' : 'linear-gradient(135deg,#C084FC 0%,#F5A623 100%)',
@@ -481,6 +487,8 @@ export default function Contact() {
       <style>{`
         @media (max-width: 768px) {
           #contact {
+            min-height: auto !important;
+            display: block !important;
             padding: 20px 0 85px 0 !important;
           }
           .contact-header {

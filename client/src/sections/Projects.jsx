@@ -128,7 +128,7 @@ export default function Projects() {
     <section 
       id="projects" 
       style={{
-        padding: '15px 0 50px 0',
+        padding: '14px 0 24px 0',
         backgroundColor: '#020205',
         position: 'relative',
         zIndex: selectedProject ? 1100 : 5
@@ -142,25 +142,26 @@ export default function Projects() {
 
       <div className="container">
         {/* Section Header */}
-        <div style={{ textAlign: 'center', marginBottom: '1rem' }}>
+        <div style={{ textAlign: 'center', marginBottom: '0.75rem' }}>
           <span className="projects-eyebrow" style={{ 
-            fontSize: '0.75rem', 
+            fontSize: 'var(--text-label)', 
             color: 'var(--accent-gold)', 
-            fontWeight: '800', 
-            letterSpacing: '0.2em', 
+            fontWeight: '700', 
+            letterSpacing: '0.18em', 
             textTransform: 'uppercase',
             display: 'inline-flex',
             alignItems: 'center',
             gap: '0.5rem',
             fontFamily: 'var(--font-display)',
-            paddingTop: '30px'
+            paddingTop: '0'
           }}>
             ✦ MY WORKS ✦
           </span>
           <h2 style={{ 
-            marginTop: '0.5rem', 
+            marginTop: '0.25rem', 
             marginBottom: '0', 
-            fontSize: 'clamp(2.2rem, 4vw + 0.5rem, 3.4rem)',
+            fontSize: 'var(--text-section)',
+            lineHeight: '1.1',
             fontFamily: 'var(--font-display)',
             fontWeight: '900',
             letterSpacing: '-0.03em',
@@ -183,9 +184,9 @@ export default function Projects() {
           style={{
             display: 'flex',
             justifyContent: 'center',
-            gap: '0.75rem',
+            gap: '0.6rem',
             flexWrap: 'wrap',
-            marginBottom: '3.5rem'
+            marginBottom: '1.5rem'
           }}
         >
           {categories.map((cat) => {
@@ -195,9 +196,9 @@ export default function Projects() {
                 key={cat}
                 onClick={() => setFilter(cat)}
                 style={{
-                  padding: '0.55rem 1.4rem',
+                  padding: '0.42rem 1.15rem',
                   borderRadius: '99px',
-                  fontSize: '0.85rem',
+                  fontSize: '0.8rem',
                   fontWeight: '600',
                   fontFamily: 'var(--font-display)',
                   backgroundColor: isActive ? 'rgba(245, 166, 35, 0.08)' : 'rgba(11, 15, 25, 0.4)',
@@ -230,7 +231,7 @@ export default function Projects() {
               const glowColors = [
                 'rgba(245, 166, 35, 0.35)', // Gold
                 'rgba(139, 92, 246, 0.35)', // Purple
-                'rgba(59, 130, 246, 0.35)'   // Blue
+                'rgba(251, 146, 60, 0.35)'  // Warm Orange
               ];
               const glowColor = glowColors[index % glowColors.length];
 
@@ -273,7 +274,7 @@ export default function Projects() {
                     />
 
                     {/* Project Image */}
-                    <div className="project-image-wrap" style={{ position: 'relative', width: '100%', height: '215px', overflow: 'hidden' }}>
+                    <div className="project-image-wrap" style={{ position: 'relative', width: '100%', height: '180px', overflow: 'hidden' }}>
                       <motion.img
                         src={project.image}
                         alt={project.title}
@@ -285,6 +286,7 @@ export default function Projects() {
                           width: '100%',
                           height: '100%',
                           objectFit: 'cover',
+                          objectPosition: 'top center',
                           transition: 'transform 0.5s ease',
                         }}
                         className="project-card-image"
@@ -328,25 +330,25 @@ export default function Projects() {
                     </div>
 
                     {/* Project Content (Compact Card View + Tech Badges) */}
-                    <div className="project-card-body" style={{ padding: '1.15rem 1.3rem 1.25rem', display: 'flex', flexDirection: 'column', flexGrow: 1 }}>
+                    <div className="project-card-body" style={{ padding: '0.9rem 1.1rem 1rem', display: 'flex', flexDirection: 'column', flexGrow: 1 }}>
                       {/* Year & Subtle Category Meta Row */}
-                      <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: '0.5rem', marginBottom: '0.4rem' }}>
-                        <span style={{ fontSize: '0.76rem', color: 'var(--accent-gold)', fontWeight: '700', letterSpacing: '0.06em' }}>
+                      <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: '0.5rem', marginBottom: '0.3rem' }}>
+                        <span style={{ fontSize: '0.74rem', color: 'var(--accent-gold)', fontWeight: '700', letterSpacing: '0.06em' }}>
                           {project.year}
                         </span>
-                        <span style={{ fontSize: '0.72rem', color: 'rgba(192, 132, 252, 0.85)', fontWeight: '600', letterSpacing: '0.02em', whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>
+                        <span style={{ fontSize: '0.7rem', color: 'rgba(192, 132, 252, 0.85)', fontWeight: '600', letterSpacing: '0.02em', whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>
                           {project.category}
                         </span>
                       </div>
 
                       {/* Project Title */}
-                      <h3 style={{ fontFamily: 'var(--font-display)', color: '#FFFFFF', fontSize: '1.18rem', fontWeight: '800', lineHeight: '1.3', marginBottom: '0.85rem' }}>
+                      <h3 style={{ fontFamily: 'var(--font-display)', color: '#FFFFFF', fontSize: '1.08rem', fontWeight: '800', lineHeight: '1.25', marginBottom: '0.6rem' }}>
                         {project.title}
                       </h3>
 
                       {/* Compact Technology Badges (max 4 + overflow indicator) */}
                       {project.techStack?.length > 0 && (
-                        <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.4rem', marginBottom: '1.15rem' }}>
+                        <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.35rem', marginBottom: '0.8rem' }}>
                           {project.techStack.slice(0, 4).map((tech, tIdx) => {
                             const meta = getTechBadgeMeta(tech);
                             return (
@@ -378,10 +380,10 @@ export default function Projects() {
                         style={{ 
                           display: 'grid', 
                           gridTemplateColumns: '1fr 1fr', 
-                          gap: '0.65rem', 
+                          gap: '0.55rem', 
                           marginTop: 'auto',
                           borderTop: '1px solid rgba(255, 255, 255, 0.06)',
-                          paddingTop: '0.95rem'
+                          paddingTop: '0.75rem'
                         }}
                       >
                         <a 
@@ -395,15 +397,15 @@ export default function Projects() {
                             variant="secondary" 
                             style={{ 
                               width: '100%', 
-                              padding: '0.5rem 0.75rem', 
-                              fontSize: '0.8rem',
+                              padding: '0.44rem 0.7rem', 
+                              fontSize: '0.78rem',
                               borderRadius: '8px',
                               gap: '0.4rem',
                               backgroundColor: 'rgba(11, 15, 25, 0.65)',
                               border: '1px solid rgba(255, 255, 255, 0.06)'
                             }}
                           >
-                            <FaGithub style={{ fontSize: '0.9rem' }} /> Code
+                            <FaGithub style={{ fontSize: '0.88rem' }} /> Code
                           </Button>
                         </a>
                         <a 
@@ -417,13 +419,13 @@ export default function Projects() {
                             variant="primary" 
                             style={{ 
                               width: '100%', 
-                              padding: '0.5rem 0.75rem', 
-                              fontSize: '0.8rem',
+                              padding: '0.44rem 0.7rem', 
+                              fontSize: '0.78rem',
                               borderRadius: '8px',
                               gap: '0.4rem'
                             }}
                           >
-                            <FaExternalLinkAlt style={{ fontSize: '0.75rem' }} /> Live Demo
+                            <FaExternalLinkAlt style={{ fontSize: '0.72rem' }} /> Live Demo
                           </Button>
                         </a>
                       </div>
@@ -852,8 +854,25 @@ export default function Projects() {
       <style>{`
         .projects-grid {
           display: grid;
-          grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
-          gap: 2.5rem;
+          grid-template-columns: repeat(3, minmax(0, 1fr));
+          gap: 1.5rem;
+        }
+        @media (min-width: 1600px) {
+          #projects {
+            padding: 22px 0 36px 0 !important;
+          }
+          .projects-filter-bar {
+            margin-bottom: 1.85rem !important;
+          }
+          .project-image-wrap {
+            height: 205px !important;
+          }
+        }
+        @media (max-width: 1024px) and (min-width: 769px) {
+          .projects-grid {
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 1.5rem;
+          }
         }
         .filter-btn:hover {
           border-color: var(--accent-gold);
@@ -924,10 +943,10 @@ export default function Projects() {
         .project-card-tech-badge {
           display: inline-flex;
           align-items: center;
-          gap: 0.35rem;
-          font-size: 0.72rem;
+          gap: 0.3rem;
+          font-size: 0.7rem;
           font-weight: 600;
-          padding: 0.24rem 0.6rem;
+          padding: 0.2rem 0.52rem;
           border-radius: 999px;
           background-color: rgba(255, 255, 255, 0.04);
           border: 1px solid rgba(255, 255, 255, 0.09);

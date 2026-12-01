@@ -7,13 +7,13 @@ import Button from '../components/ui/Button';
 const typeColors = {
   'Full-time': { bg: 'rgba(192,132,252,0.15)', border: 'rgba(192,132,252,0.5)', text: '#C084FC' },
   'Internship': { bg: 'rgba(245,166,35,0.12)', border: 'rgba(245,166,35,0.5)', text: '#F5A623' },
-  'Freelance': { bg: 'rgba(34,211,238,0.12)', border: 'rgba(34,211,238,0.5)', text: '#22D3EE' },
+  'Freelance': { bg: 'rgba(251,146,60,0.12)', border: 'rgba(251,146,60,0.5)', text: '#FB923C' },
 };
 
 const cardAccents = [
   { glow: '#C084FC', dot: '#C084FC', num: '#C084FC' },
   { glow: '#F5A623', dot: '#F5A623', num: '#F5A623' },
-  { glow: '#22D3EE', dot: '#22D3EE', num: '#22D3EE' },
+  { glow: '#FB923C', dot: '#FB923C', num: '#FB923C' },
 ];
 
 export default function Experience() {
@@ -89,16 +89,16 @@ export default function Experience() {
             className="experience-header"
             style={{
               textAlign: 'center',
-              marginTop: '30px', // 👈 Navbar se gap
-              marginBottom: '3.5rem',
+              marginTop: '0',
+              marginBottom: '2rem',
             }}
           >
             <span
               style={{
-                fontSize: '0.78rem',
+                fontSize: 'var(--text-label)',
                 color: 'var(--accent-gold)',
-                fontWeight: '800',
-                letterSpacing: '0.2em',
+                fontWeight: '700',
+                letterSpacing: '0.18em',
                 textTransform: 'uppercase',
                 display: 'inline-flex',
                 alignItems: 'center',
@@ -112,8 +112,10 @@ export default function Experience() {
 
             <h2
               style={{
-                marginTop: '0.5rem',
+                marginTop: '0.25rem',
                 marginBottom: '0',
+                fontSize: 'var(--text-section)',
+                lineHeight: '1.1',
                 fontFamily: 'var(--font-display)',
                 fontWeight: '900',
                 letterSpacing: '-0.03em',
@@ -156,7 +158,7 @@ export default function Experience() {
                 bottom: 0,
                 width: '2px',
                 transform: 'translateX(-50%)',
-                background: 'linear-gradient(180deg, transparent 0%, #C084FC 20%, #F5A623 55%, #22D3EE 85%, transparent 100%)',
+                background: 'linear-gradient(180deg, transparent 0%, #C084FC 20%, #F5A623 55%, #FB923C 85%, transparent 100%)',
                 zIndex: 1,
               }}
             />
@@ -177,7 +179,7 @@ export default function Experience() {
                     alignItems: 'center',
                     justifyContent: isLeft ? 'flex-start' : 'flex-end',
                     position: 'relative',
-                    marginBottom: index < displayedExperience.length - 1 ? '4rem' : 0,
+                    marginBottom: index < displayedExperience.length - 1 ? '2rem' : 0,
                     zIndex: 2,
                   }}
                 >
