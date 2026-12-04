@@ -266,7 +266,8 @@ export const skills = {
   tools: [
     { name: "Git", level: 90 },
     { name: "Github", level: 90 },
-    { name: "VS Code", level: 95 }
+    { name: "VS Code", level: 95 },
+    { name: "Canva", level: 98 }
   ]
 };
 

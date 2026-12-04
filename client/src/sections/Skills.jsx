@@ -58,6 +58,23 @@ const getSkillIcon = (name) => {
   if (n.includes("git")) return <FaGitAlt style={{ color: "#F05032" }} />;
   if (n.includes("vs code") || n.includes("vscode"))
     return <VscVscode style={{ color: "#007ACC" }} />;
+  if (n.includes("canva")) {
+    return (
+      <svg
+        width="1em"
+        height="1em"
+        viewBox="0 0 24 24"
+        fill="none"
+        aria-hidden="true"
+      >
+        <circle cx="12" cy="12" r="11" fill="#00C4CC" />
+        <path
+          d="M15.48 14.37c-.27 0-.52.18-.65.43-.55 1.07-1.58 1.98-2.94 1.98-1.57 0-2.58-1.36-2.58-3.36 0-2.66 1.54-4.73 3.41-4.73.84 0 1.38.45 1.38 1.15 0 .64-.41 1.04-.41 1.49 0 .31.24.53.59.53.72 0 1.48-.76 1.48-1.91 0-1.45-1.24-2.55-3.13-2.55-3.09 0-5.44 2.75-5.44 6.13 0 2.9 1.72 4.65 4.18 4.65 2.09 0 3.74-1.37 4.41-2.85.15-.33.17-.96-.3-.96z"
+          fill="#FFFFFF"
+        />
+      </svg>
+    );
+  }
 
   return <FaCode />;
 };
